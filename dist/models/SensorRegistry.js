@@ -33,25 +33,102 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SensorRegistryModel = exports.TemplateTagSchema = void 0;
+exports.SensorRegistryModel = exports.PurposeTemplateSchema = exports.TemplateTagSchema = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const sensorConst_1 = require("../constants/sensorConst");
-exports.TemplateTagSchema = new mongoose_1.Schema({
+const FigureSchema = new mongoose_1.Schema({
+    value: { type: Number, required: true },
+    units: { type: String, required: false, default: null },
+}, { _id: false });
+const figureFields = {
+    precision: { type: FigureSchema, required: false },
+    repeatability: { type: FigureSchema, required: false },
+    detectionLimit: { type: FigureSchema, required: false },
+    t90ResponseTime: { type: FigureSchema, required: false },
+    resolution: { type: FigureSchema, required: false },
+    drift: { type: FigureSchema, required: false },
+};
+const ConfigParameterSchema = new mongoose_1.Schema({
+    name: { type: String, required: true, trim: true },
+    units: { type: String, required: false, default: null },
+    // Numbers or strings
+    options: { type: [mongoose_1.Schema.Types.Mixed], required: true, default: [] },
+}, { _id: false });
+const ConfigValueSchema = new mongoose_1.Schema({
+    // { <axis name>: <option> }; axes/options must be declared in the same
+    // purpose template's configParameters (validated below)
+    when: { type: mongoose_1.Schema.Types.Mixed, required: true },
+    // Only validMin / validMax; safe* and caution* don't belong in configValues
+    threshold: {
+        type: new mongoose_1.Schema({
+            validMin: { type: Number, required: false, default: null },
+            validMax: { type: Number, required: false, default: null },
+        }, { _id: false }),
+        required: false,
+    },
+    ...figureFields,
+}, { _id: false, minimize: false });
+const thresholdDefinition = {
+    validMin: { type: Number, required: false },
+    validMax: { type: Number, required: false },
+    cautionMin: { type: Number, required: false },
+    cautionMax: { type: Number, required: false },
+    safeMin: { type: Number, required: false },
+    safeMax: { type: Number, required: false },
+    showCautionZone: { type: Boolean, required: false },
+};
+const purposeTemplateDefinition = {
     tag: {
         type: String,
         required: true,
     },
-    threshold: {
-        validMin: { type: Number, required: false },
-        validMax: { type: Number, required: false },
-        cautionMin: { type: Number, required: false },
-        cautionMax: { type: Number, required: false },
-        safeMin: { type: Number, required: false },
-        safeMax: { type: Number, required: false },
-        showCautionZone: { type: Boolean, required: false },
-    },
+    dataType: { type: String, required: false },
+    units: { type: String, required: false },
+    threshold: thresholdDefinition,
     isThresholdConfigured: { type: Boolean, required: false, default: false },
-}, { _id: false });
+    ...figureFields,
+    configParameters: {
+        type: [ConfigParameterSchema],
+        required: false,
+        default: undefined,
+    },
+    configValues: {
+        type: [ConfigValueSchema],
+        required: false,
+        default: undefined,
+    },
+};
+/** `when` may only use axes and options declared in the template's configParameters */
+// Number-shaped options are compared as numbers, so 35 and '35.0' are the same option
+const normalizeOption = (option) => {
+    const asNumber = typeof option === "number" ? option : Number(option);
+    return typeof option === "string" && (option.trim() === "" || Number.isNaN(asNumber))
+        ? option
+        : String(asNumber);
+};
+function validateConfigValues() {
+    const declared = new Map();
+    for (const param of this.configParameters || []) {
+        declared.set(param.name, new Set((param.options || []).map(normalizeOption)));
+    }
+    for (const cv of this.configValues || []) {
+        for (const [axis, option] of Object.entries(cv.when || {})) {
+            const options = declared.get(axis);
+            if (!options) {
+                throw new Error(`configValues.when uses undeclared axis '${axis}' in purpose template '${this.tag}'`);
+            }
+            if (!options.has(normalizeOption(option))) {
+                throw new Error(`configValues.when uses undeclared option '${option}' for axis '${axis}' in purpose template '${this.tag}'`);
+            }
+        }
+    }
+}
+// Shared with the manual sensors template (no _id on embedded tags)
+exports.TemplateTagSchema = new mongoose_1.Schema(purposeTemplateDefinition, { _id: false });
+exports.TemplateTagSchema.pre("validate", validateConfigValues);
+// Sensor registry purpose templates carry their own _id
+exports.PurposeTemplateSchema = new mongoose_1.Schema(purposeTemplateDefinition);
+exports.PurposeTemplateSchema.pre("validate", validateConfigValues);
 const SensorRegistrySchema = new mongoose_1.Schema({
     sensorName: { type: String, required: true, trim: true },
     sensorCompanyId: {
@@ -60,6 +137,8 @@ const SensorRegistrySchema = new mongoose_1.Schema({
         ref: "company",
     },
     sensorModelNumber: { type: String, required: true },
+    sensorVariant: { type: String, required: false, default: null },
+    specSheet: { type: String, required: false },
     granularity: { type: [String], required: true },
     purpose: { type: [String] },
     inputType: {
@@ -68,7 +147,7 @@ const SensorRegistrySchema = new mongoose_1.Schema({
     },
     purposeTags: { type: [String], default: [] },
     purposeTemplates: {
-        type: [exports.TemplateTagSchema],
+        type: [exports.PurposeTemplateSchema],
         default: [],
         required: false
     },
