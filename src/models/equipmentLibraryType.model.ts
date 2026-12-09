@@ -483,4 +483,4 @@ const EquipmentLibraryTypeModel: Model<EquipmentLibraryTypeDoc> = mongoose.model
   'equipmentLibraryTypes'
 );
 
-export { severityBandSchema, cadenceSchema, scheduleSchema, EquipmentLibraryTypeModel };
+export { severityBandSchema, cadenceSchema, scheduleSchema, libraryReadingSchema, alertSchema, conditionJobSchema, nextPhaseSchema, EquipmentLibraryTypeModel };

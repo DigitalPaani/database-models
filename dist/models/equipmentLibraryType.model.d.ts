@@ -210,6 +210,24 @@ declare const cadenceSchema: mongoose.Schema<Cadence, Model<Cadence, any, any, a
 } & {
     __v: number;
 }>;
+declare const libraryReadingSchema: mongoose.Schema<LibraryReading, Model<LibraryReading, any, any, any, mongoose.Document<unknown, any, LibraryReading> & LibraryReading & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, LibraryReading, mongoose.Document<unknown, {}, mongoose.FlatRecord<LibraryReading>> & mongoose.FlatRecord<LibraryReading> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+declare const alertSchema: mongoose.Schema<LibraryAlert, Model<LibraryAlert, any, any, any, mongoose.Document<unknown, any, LibraryAlert> & LibraryAlert & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, LibraryAlert, mongoose.Document<unknown, {}, mongoose.FlatRecord<LibraryAlert>> & mongoose.FlatRecord<LibraryAlert> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
 declare const scheduleSchema: mongoose.Schema<LibrarySchedule, Model<LibrarySchedule, any, any, any, mongoose.Document<unknown, any, LibrarySchedule> & LibrarySchedule & {
     _id: Types.ObjectId;
 } & {
@@ -219,6 +237,24 @@ declare const scheduleSchema: mongoose.Schema<LibrarySchedule, Model<LibrarySche
 } & {
     __v: number;
 }>;
+declare const conditionJobSchema: mongoose.Schema<LibraryConditionJob, Model<LibraryConditionJob, any, any, any, mongoose.Document<unknown, any, LibraryConditionJob> & LibraryConditionJob & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, LibraryConditionJob, mongoose.Document<unknown, {}, mongoose.FlatRecord<LibraryConditionJob>> & mongoose.FlatRecord<LibraryConditionJob> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+declare const nextPhaseSchema: mongoose.Schema<NextPhase, Model<NextPhase, any, any, any, mongoose.Document<unknown, any, NextPhase> & NextPhase & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, NextPhase, mongoose.Document<unknown, {}, mongoose.FlatRecord<NextPhase>> & mongoose.FlatRecord<NextPhase> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
 declare const EquipmentLibraryTypeModel: Model<EquipmentLibraryTypeDoc>;
-export { severityBandSchema, cadenceSchema, scheduleSchema, EquipmentLibraryTypeModel };
+export { severityBandSchema, cadenceSchema, scheduleSchema, libraryReadingSchema, alertSchema, conditionJobSchema, nextPhaseSchema, EquipmentLibraryTypeModel };
 //# sourceMappingURL=equipmentLibraryType.model.d.ts.map

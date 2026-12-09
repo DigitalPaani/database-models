@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EquipmentLibraryTypeModel = exports.scheduleSchema = exports.cadenceSchema = exports.severityBandSchema = void 0;
+exports.EquipmentLibraryTypeModel = exports.nextPhaseSchema = exports.conditionJobSchema = exports.alertSchema = exports.libraryReadingSchema = exports.scheduleSchema = exports.cadenceSchema = exports.severityBandSchema = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
 const equipment_constants_1 = require("../constants/equipment.constants");
@@ -63,6 +63,7 @@ const libraryReadingSchema = new mongoose_1.Schema({
     valid: { type: validRangeSchema, required: true },
     direction: { type: String, enum: [...equipment_constants_1.DIRECTIONS, null], default: null },
 }, { _id: false });
+exports.libraryReadingSchema = libraryReadingSchema;
 const alertSchema = new mongoose_1.Schema({
     key: { type: String, required: true },
     name: { type: String, required: true },
@@ -74,6 +75,7 @@ const alertSchema = new mongoose_1.Schema({
     flowKey: { type: String, default: null },
     causeKey: { type: String, default: null },
 }, { _id: false });
+exports.alertSchema = alertSchema;
 const scheduleSchema = new mongoose_1.Schema({
     key: { type: String, required: true },
     name: { type: String, required: true },
@@ -99,6 +101,7 @@ const conditionJobSchema = new mongoose_1.Schema({
     flowKey: { type: String, default: null },
     causeKey: { type: String, default: null },
 }, { _id: false });
+exports.conditionJobSchema = conditionJobSchema;
 const nextPhaseSchema = new mongoose_1.Schema({
     readings: {
         type: [new mongoose_1.Schema({ name: { ...readingEnum, required: true }, note: { type: String, default: '' } }, { _id: false })],
@@ -126,6 +129,7 @@ const nextPhaseSchema = new mongoose_1.Schema({
         default: [],
     },
 }, { _id: false });
+exports.nextPhaseSchema = nextPhaseSchema;
 const formRuleSchema = new mongoose_1.Schema({
     questionKey: { type: String, default: null },
     question: { type: String, required: true },

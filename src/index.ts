@@ -321,6 +321,18 @@ import {
   PlantTypeProfileModel,
   PlantTypeProfileDoc,
 } from "./models/plantTypeProfile.model";
+import {
+  UnitProcessLibraryTypeModel,
+  UnitProcessLibraryTypeDoc,
+} from "./models/unitProcessLibraryType.model";
+import {
+  UnitProcessLibraryTypeVersionModel,
+  UnitProcessLibraryTypeVersionDoc,
+} from "./models/unitProcessLibraryTypeVersion.model";
+import {
+  UNIT_PROCESS_GROUP_KEYS,
+  UnitProcessGroupKey,
+} from "./constants/unitProcess.constants";
 
 // Assign mongoose to mongooseDatabaseModels
 const mongooseDatabaseModels = mongoose;
@@ -448,6 +460,9 @@ export type {
   EquipmentLibraryTypeVersionDoc,
   EquipmentRegistryDoc,
   PlantTypeProfileDoc,
+  UnitProcessLibraryTypeDoc,
+  UnitProcessLibraryTypeVersionDoc,
+  UnitProcessGroupKey,
 };
 
 // exports the models
@@ -568,4 +583,7 @@ export {
   EquipmentLibraryTypeVersionModel,
   EquipmentRegistryModel,
   PlantTypeProfileModel,
+  UnitProcessLibraryTypeModel,
+  UnitProcessLibraryTypeVersionModel,
+  UNIT_PROCESS_GROUP_KEYS,
 };
