@@ -267,6 +267,19 @@ import { InventoryModel,IInventory } from "./models/inventory.model";
 import { IVisualizationDefaultView, VisualizationDefaultViewModel} from './models/visualization-default-view.model' 
 import { TranslationsModel, ITranslation  } from "./models/translations.model";
 import { PlantSensorMappingModel, IPlantSensorMapping } from "./models/plant-sensor-mapping.model";
+import {
+  CtlFlowModel,
+  ICtlFlow,
+  IFlowTask,
+  IFlowAnswer,
+  IFlowWork,
+  IFlowQuantity,
+  IFlowMaintenanceSchedule,
+  IFlowTrigger,
+  CtlFlowEntityKind,
+  CTL_FLOW_ENTITY_KINDS,
+  CTL_FLOW_TYPES,
+} from "./models/ctlFlow.model";
 
 // Assign mongoose to mongooseDatabaseModels
 const mongooseDatabaseModels = mongoose;
@@ -378,6 +391,14 @@ export type {
   IVisualizationDefaultView,
   ITranslation,
   IPlantSensorMapping,
+  ICtlFlow,
+  IFlowTask,
+  IFlowAnswer,
+  IFlowWork,
+  IFlowQuantity,
+  IFlowMaintenanceSchedule,
+  IFlowTrigger,
+  CtlFlowEntityKind,
 };
 
 // exports the models
@@ -485,4 +506,7 @@ export {
   VisualizationDefaultViewModel,
   TranslationsModel,
   PlantSensorMappingModel,
+  CtlFlowModel,
+  CTL_FLOW_ENTITY_KINDS,
+  CTL_FLOW_TYPES,
 };
