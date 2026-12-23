@@ -1,12 +1,12 @@
 import { RoleKey } from "./roles.constants";
 
-export const SEVERITIES = ["EMERGENCY", "MAJOR", "MINOR", "CAUTION"] as const;
+/** MAJOR rings phones and the hooter; MINOR and CAUTION go by WhatsApp only. */
+export const SEVERITIES = ["MAJOR", "MINOR", "CAUTION"] as const;
 export type Severity = (typeof SEVERITIES)[number];
 export const SEVERITY_RANK = {
   CAUTION: 0,
   MINOR: 1,
   MAJOR: 2,
-  EMERGENCY: 3,
 } as const satisfies Record<Severity, number>;
 
 export const LADDER_STEPS = [
@@ -14,7 +14,6 @@ export const LADDER_STEPS = [
   "NOT_STARTED",
   "OVERDUE",
   "OVERDUE_2X",
-  "CHRONIC",
 ] as const;
 export type LadderStep = (typeof LADDER_STEPS)[number];
 export const STEP_RANK = {
@@ -22,7 +21,6 @@ export const STEP_RANK = {
   NOT_STARTED: 1,
   OVERDUE: 2,
   OVERDUE_2X: 3,
-  CHRONIC: 4,
 } as const satisfies Record<LadderStep, number>;
 
 /** WEB_PUSH rides along with IN_APP for people who allowed browser notifications (BE-28). */
@@ -79,8 +77,7 @@ export const ALWAYS_REACHES = [
   "APPROVAL_DECIDED",
   "APPROVALS_WAITING",
   "HELP_REQUESTS",
-  "EMERGENCY",
-  "EMERGENCY_UNLESS_TURNED_DOWN",
+  "MAJOR",
 ] as const;
 export type AlwaysReach = (typeof ALWAYS_REACHES)[number];
 
@@ -95,7 +92,7 @@ export const MODE_RANK = {
 /** What a morning-email line is about. The digest schema enforces this same list. */
 export const DIGEST_ITEM_KINDS = [
   "ISSUE_STEP",
-  "CHRONIC",
+  "STILL_OPEN",
   "ALERTED",
   "HELD",
   "COVERAGE_DROP",
@@ -106,10 +103,7 @@ export type DigestItemKind = (typeof DIGEST_ITEM_KINDS)[number];
 /** Why a person was sent a message. The attempt schema enforces this same list, so the two cannot drift. */
 export const ROUTE_REASONS = [
   "LADDER",
-  "EMERGENCY",
   "NO_SENIOR_LEAD_FALLBACK",
-  "SITE_ADMIN",
-  "DENSITY",
   "NAMED",
   "NAMED_LEAD_COPY",
   "ROUTING_GAP",
@@ -175,15 +169,12 @@ export interface SeverityClock {
   readonly respondMs: number;
   readonly finishMs: number;
 }
-export const SEVERITY_CLOCKS: Readonly<Record<Severity, SeverityClock | null>> =
-  {
-    EMERGENCY: { respondMs: 1 * HOUR_MS, finishMs: 4 * HOUR_MS },
-    MAJOR: { respondMs: 8 * HOUR_MS, finishMs: 24 * HOUR_MS },
-    MINOR: { respondMs: 24 * HOUR_MS, finishMs: 72 * HOUR_MS },
-    CAUTION: null,
-  };
-export const CHRONIC_AFTER_MS = 7 * DAY_MS;
-export const CHRONIC_DEADLINE_MULTIPLIER = 3;
+/** A trigger may set its own limits on an issue; these apply when it does not. */
+export const SEVERITY_CLOCKS: Readonly<Record<Severity, SeverityClock>> = {
+  MAJOR: { respondMs: 1 * HOUR_MS, finishMs: 4 * HOUR_MS },
+  MINOR: { respondMs: 8 * HOUR_MS, finishMs: 24 * HOUR_MS },
+  CAUTION: { respondMs: 24 * HOUR_MS, finishMs: 72 * HOUR_MS },
+};
 export const OVERDUE_2X_MULTIPLIER = 2;
 
 /**
@@ -212,24 +203,13 @@ export const HOOTER_DURATIONS = {
   presetsSec: [30, 60, 90, 120, 180, 300, 600],
 } as const;
 
-/** How long one send may wait on the providers. An Emergency goes out on the tightest clock. */
+/** How long one send may wait on the providers. A Major goes out on the tightest clock. */
 export const PROVIDER_BUDGET_MS = {
-  EMERGENCY: 5_000,
+  URGENT: 5_000,
   STANDARD: 15_000,
 } as const;
 export type SendBudget = keyof typeof PROVIDER_BUDGET_MS;
 export const HOOTER_ACK_TIMEOUT_MS = 5_000;
-export const OPERATIONAL_EMERGENCY_CHANNELS: readonly Channel[] = [
-  "WHATSAPP",
-  "SMS",
-  "CALL",
-  "IN_APP",
-];
-export const VIEWER_EMERGENCY_CHANNELS: readonly Channel[] = [
-  "WHATSAPP",
-  "SMS",
-  "IN_APP",
-];
 export const IN_APP_ONLY: readonly Channel[] = ["IN_APP"];
 
 export const SITE_ADMIN_GRANTS = ["PEOPLE", "FULL_SITE"] as const;
@@ -302,7 +282,7 @@ export const FEED_PAGE_LIMIT = 100;
 export const FAILURE_WINDOW_MS = 7 * DAY_MS;
 /** Browsers one person may keep allowed; the oldest makes way. */
 export const MAX_PUSH_DEVICES = 10;
-/** Names the Emergency alarm lists as being rung right now. */
+/** Names the Major alarm lists as being rung right now. */
 export const MAX_CALLING_NAMES = 5;
 /** A WhatsApp or SMS link opens for 24 hours after the alert went out (PM §9.2). */
 export const LANDING_LINK_TTL_MS = 24 * HOUR_MS;

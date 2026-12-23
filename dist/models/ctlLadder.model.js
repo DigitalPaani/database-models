@@ -61,6 +61,10 @@ const ctlLadderSchema = new mongoose_1.Schema({
         required: true,
         default: "OPENED",
     },
+    nextStage: { type: String, enum: [...closeTheLoop_constants_1.LADDER_STEPS, null], default: null },
+    nextAlertAt: { type: Date, default: null },
+    respondWithinMin: { type: Number, default: null },
+    resolveWithinMin: { type: Number, default: null },
     status: {
         type: String,
         enum: [...exports.LADDER_STATUSES],
@@ -94,5 +98,7 @@ const ctlLadderSchema = new mongoose_1.Schema({
 });
 ctlLadderSchema.index({ issueId: 1 }, { unique: true, partialFilterExpression: { status: "OPEN" } });
 ctlLadderSchema.index({ issueId: 1, createdAt: -1 });
+// The worker reads what is due every minute.
+ctlLadderSchema.index({ status: 1, nextAlertAt: 1 });
 const CtlLadderModel = mongoose_1.default.model("CtlLadder", ctlLadderSchema, "ctlLadders");
 exports.default = CtlLadderModel;

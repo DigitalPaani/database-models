@@ -1,20 +1,19 @@
 import { RoleKey } from "./roles.constants";
-export declare const SEVERITIES: readonly ["EMERGENCY", "MAJOR", "MINOR", "CAUTION"];
+/** MAJOR rings phones and the hooter; MINOR and CAUTION go by WhatsApp only. */
+export declare const SEVERITIES: readonly ["MAJOR", "MINOR", "CAUTION"];
 export type Severity = (typeof SEVERITIES)[number];
 export declare const SEVERITY_RANK: {
     readonly CAUTION: 0;
     readonly MINOR: 1;
     readonly MAJOR: 2;
-    readonly EMERGENCY: 3;
 };
-export declare const LADDER_STEPS: readonly ["OPENED", "NOT_STARTED", "OVERDUE", "OVERDUE_2X", "CHRONIC"];
+export declare const LADDER_STEPS: readonly ["OPENED", "NOT_STARTED", "OVERDUE", "OVERDUE_2X"];
 export type LadderStep = (typeof LADDER_STEPS)[number];
 export declare const STEP_RANK: {
     readonly OPENED: 0;
     readonly NOT_STARTED: 1;
     readonly OVERDUE: 2;
     readonly OVERDUE_2X: 3;
-    readonly CHRONIC: 4;
 };
 /** WEB_PUSH rides along with IN_APP for people who allowed browser notifications (BE-28). */
 export declare const CHANNELS: readonly ["WHATSAPP", "SMS", "CALL", "EMAIL", "HOOTER", "IN_APP", "WEB_PUSH"];
@@ -38,7 +37,7 @@ export type StartSource = (typeof START_SOURCES)[number];
 export declare const BROWSER_START_SOURCES: readonly ["APP", "LANDING"];
 /** The platform permission working an Issue needs, at the Issue's plant. */
 export declare const WORK_ISSUE_PERMISSION = "ops.issueSessions.create";
-export declare const ALWAYS_REACHES: readonly ["HANDED_TO_YOU", "APPROVAL_DECIDED", "APPROVALS_WAITING", "HELP_REQUESTS", "EMERGENCY", "EMERGENCY_UNLESS_TURNED_DOWN"];
+export declare const ALWAYS_REACHES: readonly ["HANDED_TO_YOU", "APPROVAL_DECIDED", "APPROVALS_WAITING", "HELP_REQUESTS", "MAJOR"];
 export type AlwaysReach = (typeof ALWAYS_REACHES)[number];
 export declare const DELIVERY_MODES: readonly ["NOW", "DIGEST", "OFF"];
 export type DeliveryMode = (typeof DELIVERY_MODES)[number];
@@ -48,10 +47,10 @@ export declare const MODE_RANK: {
     readonly NOW: 2;
 };
 /** What a morning-email line is about. The digest schema enforces this same list. */
-export declare const DIGEST_ITEM_KINDS: readonly ["ISSUE_STEP", "CHRONIC", "ALERTED", "HELD", "COVERAGE_DROP", "HOOTER_WATCHDOG"];
+export declare const DIGEST_ITEM_KINDS: readonly ["ISSUE_STEP", "STILL_OPEN", "ALERTED", "HELD", "COVERAGE_DROP", "HOOTER_WATCHDOG"];
 export type DigestItemKind = (typeof DIGEST_ITEM_KINDS)[number];
 /** Why a person was sent a message. The attempt schema enforces this same list, so the two cannot drift. */
-export declare const ROUTE_REASONS: readonly ["LADDER", "EMERGENCY", "NO_SENIOR_LEAD_FALLBACK", "SITE_ADMIN", "DENSITY", "NAMED", "NAMED_LEAD_COPY", "ROUTING_GAP", "HANDOFF_STALLED", "WATCHDOG", "COVERAGE_DROP"];
+export declare const ROUTE_REASONS: readonly ["LADDER", "NO_SENIOR_LEAD_FALLBACK", "NAMED", "NAMED_LEAD_COPY", "ROUTING_GAP", "HANDOFF_STALLED", "WATCHDOG", "COVERAGE_DROP"];
 export type RouteReason = (typeof ROUTE_REASONS)[number];
 /** Why a plant's alerts might reach nobody. The first two are roster facts and block saving the roster;
  *  the last two are the people's own settings, which are allowed and only warn. */
@@ -74,9 +73,8 @@ export interface SeverityClock {
     readonly respondMs: number;
     readonly finishMs: number;
 }
-export declare const SEVERITY_CLOCKS: Readonly<Record<Severity, SeverityClock | null>>;
-export declare const CHRONIC_AFTER_MS: number;
-export declare const CHRONIC_DEADLINE_MULTIPLIER = 3;
+/** A trigger may set its own limits on an issue; these apply when it does not. */
+export declare const SEVERITY_CLOCKS: Readonly<Record<Severity, SeverityClock>>;
 export declare const OVERDUE_2X_MULTIPLIER = 2;
 /**
  * Too many hand-offs: an issue passed from person to person while still nobody
@@ -104,15 +102,13 @@ export declare const HOOTER_DURATIONS: {
     readonly maxSec: 600;
     readonly presetsSec: readonly [30, 60, 90, 120, 180, 300, 600];
 };
-/** How long one send may wait on the providers. An Emergency goes out on the tightest clock. */
+/** How long one send may wait on the providers. A Major goes out on the tightest clock. */
 export declare const PROVIDER_BUDGET_MS: {
-    readonly EMERGENCY: 5000;
+    readonly URGENT: 5000;
     readonly STANDARD: 15000;
 };
 export type SendBudget = keyof typeof PROVIDER_BUDGET_MS;
 export declare const HOOTER_ACK_TIMEOUT_MS = 5000;
-export declare const OPERATIONAL_EMERGENCY_CHANNELS: readonly Channel[];
-export declare const VIEWER_EMERGENCY_CHANNELS: readonly Channel[];
 export declare const IN_APP_ONLY: readonly Channel[];
 export declare const SITE_ADMIN_GRANTS: readonly ["PEOPLE", "FULL_SITE"];
 /**
@@ -177,7 +173,7 @@ export declare const FEED_PAGE_LIMIT = 100;
 export declare const FAILURE_WINDOW_MS: number;
 /** Browsers one person may keep allowed; the oldest makes way. */
 export declare const MAX_PUSH_DEVICES = 10;
-/** Names the Emergency alarm lists as being rung right now. */
+/** Names the Major alarm lists as being rung right now. */
 export declare const MAX_CALLING_NAMES = 5;
 /** A WhatsApp or SMS link opens for 24 hours after the alert went out (PM §9.2). */
 export declare const LANDING_LINK_TTL_MS: number;

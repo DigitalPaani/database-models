@@ -1,5 +1,5 @@
-import { SEVERITY_RANK } from '../../constants/closeTheLoop.constants';
-import type { Severity } from '../../constants/closeTheLoop.constants';
+import { SEVERITY_RANK } from '../../constants/equipmentSeverity.constants';
+import type { Severity } from '../../constants/equipmentSeverity.constants';
 import { READINGS, isKnownReading, isOnEquipment } from '../../constants/equipment.constants';
 import type { Direction, ReadingName } from '../../constants/equipment.constants';
 import type {

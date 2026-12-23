@@ -1,27 +1,25 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.WORKER_STALE_AFTER_MS = exports.TIMER_LEASE_MS = exports.VENDOR_COMPANY = exports.ADMIN_GRANTS = exports.SITE_ADMIN_GRANTS = exports.IN_APP_ONLY = exports.VIEWER_EMERGENCY_CHANNELS = exports.OPERATIONAL_EMERGENCY_CHANNELS = exports.HOOTER_ACK_TIMEOUT_MS = exports.PROVIDER_BUDGET_MS = exports.HOOTER_DURATIONS = exports.HOOTER_DEFAULT_DURATION_SEC = exports.DIGEST_TIME_IST = exports.DEFAULT_QUIET_HOURS = exports.IST_OFFSET_MS = exports.DEDUP_WINDOW_MS = exports.HANDOFF_ALARM_AFTER = exports.HANDOFF_WINDOW_MS = exports.OVERDUE_2X_MULTIPLIER = exports.CHRONIC_DEADLINE_MULTIPLIER = exports.CHRONIC_AFTER_MS = exports.SEVERITY_CLOCKS = exports.OPENED_AT_SKEW_MS = exports.DAY_MS = exports.HOUR_MS = exports.MINUTE_MS = exports.ROUTING_BUCKETS = exports.OPERATIONAL_GROUPS = exports.ROLE_GROUP_BY_ROLE = exports.ROLE_GROUPS = exports.ROSTER_GAPS = exports.COVERAGE_GAPS = exports.ROUTE_REASONS = exports.DIGEST_ITEM_KINDS = exports.MODE_RANK = exports.DELIVERY_MODES = exports.ALWAYS_REACHES = exports.WORK_ISSUE_PERMISSION = exports.BROWSER_START_SOURCES = exports.START_SOURCES = exports.NAMED_KINDS = exports.DEFAULT_LANGUAGE = exports.READING_TRENDS = exports.LANGUAGES = exports.REALTIME_CHANNELS = exports.CHANNELS = exports.STEP_RANK = exports.LADDER_STEPS = exports.SEVERITY_RANK = exports.SEVERITIES = void 0;
-exports.NOTIFICATION_CODE = exports.LANDING_LINK_TTL_MS = exports.MAX_CALLING_NAMES = exports.MAX_PUSH_DEVICES = exports.FAILURE_WINDOW_MS = exports.FEED_PAGE_LIMIT = exports.USER_LOOKUP_CHUNK = exports.DIGEST_QUERY_LIMIT = exports.SWEEP_INTERVAL_MS = exports.SWEEP_SINGLETON_KEY = exports.DIGEST_SINGLETON_KEY = exports.DISPATCH = exports.RELAY = exports.SCHEDULER = exports.SIGNAL_BUS_TIMEOUT_MS = exports.STREAM_LIMITS = exports.STREAM_MAX_AGE_JITTER_MS = exports.STREAM_MAX_AGE_MS = exports.STREAM_RETRY_MS = exports.STREAM_HEARTBEAT_MS = exports.SEND_LEASE_MS = exports.SHUTDOWN_GRACE_MS = void 0;
-exports.SEVERITIES = ["EMERGENCY", "MAJOR", "MINOR", "CAUTION"];
+exports.STREAM_RETRY_MS = exports.STREAM_HEARTBEAT_MS = exports.SEND_LEASE_MS = exports.SHUTDOWN_GRACE_MS = exports.WORKER_STALE_AFTER_MS = exports.TIMER_LEASE_MS = exports.VENDOR_COMPANY = exports.ADMIN_GRANTS = exports.SITE_ADMIN_GRANTS = exports.IN_APP_ONLY = exports.HOOTER_ACK_TIMEOUT_MS = exports.PROVIDER_BUDGET_MS = exports.HOOTER_DURATIONS = exports.HOOTER_DEFAULT_DURATION_SEC = exports.DIGEST_TIME_IST = exports.DEFAULT_QUIET_HOURS = exports.IST_OFFSET_MS = exports.DEDUP_WINDOW_MS = exports.HANDOFF_ALARM_AFTER = exports.HANDOFF_WINDOW_MS = exports.OVERDUE_2X_MULTIPLIER = exports.SEVERITY_CLOCKS = exports.OPENED_AT_SKEW_MS = exports.DAY_MS = exports.HOUR_MS = exports.MINUTE_MS = exports.ROUTING_BUCKETS = exports.OPERATIONAL_GROUPS = exports.ROLE_GROUP_BY_ROLE = exports.ROLE_GROUPS = exports.ROSTER_GAPS = exports.COVERAGE_GAPS = exports.ROUTE_REASONS = exports.DIGEST_ITEM_KINDS = exports.MODE_RANK = exports.DELIVERY_MODES = exports.ALWAYS_REACHES = exports.WORK_ISSUE_PERMISSION = exports.BROWSER_START_SOURCES = exports.START_SOURCES = exports.NAMED_KINDS = exports.DEFAULT_LANGUAGE = exports.READING_TRENDS = exports.LANGUAGES = exports.REALTIME_CHANNELS = exports.CHANNELS = exports.STEP_RANK = exports.LADDER_STEPS = exports.SEVERITY_RANK = exports.SEVERITIES = void 0;
+exports.NOTIFICATION_CODE = exports.LANDING_LINK_TTL_MS = exports.MAX_CALLING_NAMES = exports.MAX_PUSH_DEVICES = exports.FAILURE_WINDOW_MS = exports.FEED_PAGE_LIMIT = exports.USER_LOOKUP_CHUNK = exports.DIGEST_QUERY_LIMIT = exports.SWEEP_INTERVAL_MS = exports.SWEEP_SINGLETON_KEY = exports.DIGEST_SINGLETON_KEY = exports.DISPATCH = exports.RELAY = exports.SCHEDULER = exports.SIGNAL_BUS_TIMEOUT_MS = exports.STREAM_LIMITS = exports.STREAM_MAX_AGE_JITTER_MS = exports.STREAM_MAX_AGE_MS = void 0;
+/** MAJOR rings phones and the hooter; MINOR and CAUTION go by WhatsApp only. */
+exports.SEVERITIES = ["MAJOR", "MINOR", "CAUTION"];
 exports.SEVERITY_RANK = {
     CAUTION: 0,
     MINOR: 1,
     MAJOR: 2,
-    EMERGENCY: 3,
 };
 exports.LADDER_STEPS = [
     "OPENED",
     "NOT_STARTED",
     "OVERDUE",
     "OVERDUE_2X",
-    "CHRONIC",
 ];
 exports.STEP_RANK = {
     OPENED: 0,
     NOT_STARTED: 1,
     OVERDUE: 2,
     OVERDUE_2X: 3,
-    CHRONIC: 4,
 };
 /** WEB_PUSH rides along with IN_APP for people who allowed browser notifications (BE-28). */
 exports.CHANNELS = [
@@ -65,8 +63,7 @@ exports.ALWAYS_REACHES = [
     "APPROVAL_DECIDED",
     "APPROVALS_WAITING",
     "HELP_REQUESTS",
-    "EMERGENCY",
-    "EMERGENCY_UNLESS_TURNED_DOWN",
+    "MAJOR",
 ];
 exports.DELIVERY_MODES = ["NOW", "DIGEST", "OFF"];
 exports.MODE_RANK = {
@@ -77,7 +74,7 @@ exports.MODE_RANK = {
 /** What a morning-email line is about. The digest schema enforces this same list. */
 exports.DIGEST_ITEM_KINDS = [
     "ISSUE_STEP",
-    "CHRONIC",
+    "STILL_OPEN",
     "ALERTED",
     "HELD",
     "COVERAGE_DROP",
@@ -86,10 +83,7 @@ exports.DIGEST_ITEM_KINDS = [
 /** Why a person was sent a message. The attempt schema enforces this same list, so the two cannot drift. */
 exports.ROUTE_REASONS = [
     "LADDER",
-    "EMERGENCY",
     "NO_SENIOR_LEAD_FALLBACK",
-    "SITE_ADMIN",
-    "DENSITY",
     "NAMED",
     "NAMED_LEAD_COPY",
     "ROUTING_GAP",
@@ -143,14 +137,12 @@ exports.HOUR_MS = 60 * exports.MINUTE_MS;
 exports.DAY_MS = 24 * exports.HOUR_MS;
 /** How far ahead of our clock an open may be and still count as now: clock skew, not a scheduled start. */
 exports.OPENED_AT_SKEW_MS = 2 * exports.MINUTE_MS;
+/** A trigger may set its own limits on an issue; these apply when it does not. */
 exports.SEVERITY_CLOCKS = {
-    EMERGENCY: { respondMs: 1 * exports.HOUR_MS, finishMs: 4 * exports.HOUR_MS },
-    MAJOR: { respondMs: 8 * exports.HOUR_MS, finishMs: 24 * exports.HOUR_MS },
-    MINOR: { respondMs: 24 * exports.HOUR_MS, finishMs: 72 * exports.HOUR_MS },
-    CAUTION: null,
+    MAJOR: { respondMs: 1 * exports.HOUR_MS, finishMs: 4 * exports.HOUR_MS },
+    MINOR: { respondMs: 8 * exports.HOUR_MS, finishMs: 24 * exports.HOUR_MS },
+    CAUTION: { respondMs: 24 * exports.HOUR_MS, finishMs: 72 * exports.HOUR_MS },
 };
-exports.CHRONIC_AFTER_MS = 7 * exports.DAY_MS;
-exports.CHRONIC_DEADLINE_MULTIPLIER = 3;
 exports.OVERDUE_2X_MULTIPLIER = 2;
 /**
  * Too many hand-offs: an issue passed from person to person while still nobody
@@ -175,23 +167,12 @@ exports.HOOTER_DURATIONS = {
     maxSec: 600,
     presetsSec: [30, 60, 90, 120, 180, 300, 600],
 };
-/** How long one send may wait on the providers. An Emergency goes out on the tightest clock. */
+/** How long one send may wait on the providers. A Major goes out on the tightest clock. */
 exports.PROVIDER_BUDGET_MS = {
-    EMERGENCY: 5_000,
+    URGENT: 5_000,
     STANDARD: 15_000,
 };
 exports.HOOTER_ACK_TIMEOUT_MS = 5_000;
-exports.OPERATIONAL_EMERGENCY_CHANNELS = [
-    "WHATSAPP",
-    "SMS",
-    "CALL",
-    "IN_APP",
-];
-exports.VIEWER_EMERGENCY_CHANNELS = [
-    "WHATSAPP",
-    "SMS",
-    "IN_APP",
-];
 exports.IN_APP_ONLY = ["IN_APP"];
 exports.SITE_ADMIN_GRANTS = ["PEOPLE", "FULL_SITE"];
 /**
@@ -261,7 +242,7 @@ exports.FEED_PAGE_LIMIT = 100;
 exports.FAILURE_WINDOW_MS = 7 * exports.DAY_MS;
 /** Browsers one person may keep allowed; the oldest makes way. */
 exports.MAX_PUSH_DEVICES = 10;
-/** Names the Emergency alarm lists as being rung right now. */
+/** Names the Major alarm lists as being rung right now. */
 exports.MAX_CALLING_NAMES = 5;
 /** A WhatsApp or SMS link opens for 24 hours after the alert went out (PM §9.2). */
 exports.LANDING_LINK_TTL_MS = 24 * exports.HOUR_MS;

@@ -31,6 +31,13 @@ export interface CtlLadderDoc {
   anchorAt: Date;
   generation: number;
   currentStep: LadderStep;
+  /** The next stage to run, and when. Both null once nothing more is due. OPENED here means the first alert is still owed. */
+  nextStage: LadderStep | null;
+  /** Also the worker's lease: it moves this ahead while it sends, so a crash runs the stage again rather than losing it. */
+  nextAlertAt: Date | null;
+  /** The trigger's own limits for this issue; null follows the severity's clock. */
+  respondWithinMin: number | null;
+  resolveWithinMin: number | null;
   status: LadderStatus;
   startedAt: Date | null;
   /** Who holds it. Take-over moves this, and the feed shows it. */
@@ -42,7 +49,7 @@ export interface CtlLadderDoc {
   lastAlertSeverity: Severity | null;
   hooterFiredAt: Date | null;
   /**
-   * When someone pressed Start on the Emergency (the alarm's "Start and silence").
+   * When someone pressed Start on a Major (the alarm's "Start and silence").
    * Kept apart from the device's own acknowledgement on the HOOTER attempt: the
    * "hooter may not have sounded" watchdog must still hear about a device that
    * never answered, whoever tapped Start.
@@ -89,6 +96,10 @@ const ctlLadderSchema = new Schema<CtlLadderDoc>(
       required: true,
       default: "OPENED",
     },
+    nextStage: { type: String, enum: [...LADDER_STEPS, null], default: null },
+    nextAlertAt: { type: Date, default: null },
+    respondWithinMin: { type: Number, default: null },
+    resolveWithinMin: { type: Number, default: null },
     status: {
       type: String,
       enum: [...LADDER_STATUSES],
@@ -128,6 +139,8 @@ ctlLadderSchema.index(
   { unique: true, partialFilterExpression: { status: "OPEN" } },
 );
 ctlLadderSchema.index({ issueId: 1, createdAt: -1 });
+// The worker reads what is due every minute.
+ctlLadderSchema.index({ status: 1, nextAlertAt: 1 });
 
 const CtlLadderModel: Model<CtlLadderDoc> = mongoose.model<CtlLadderDoc>(
   "CtlLadder",

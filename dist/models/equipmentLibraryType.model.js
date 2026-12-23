@@ -35,14 +35,14 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EquipmentLibraryTypeModel = exports.nextPhaseSchema = exports.conditionJobSchema = exports.alertSchema = exports.libraryReadingSchema = exports.scheduleSchema = exports.cadenceSchema = exports.severityBandSchema = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
-const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
+const equipmentSeverity_constants_1 = require("../constants/equipmentSeverity.constants");
 const equipment_constants_1 = require("../constants/equipment.constants");
 const validateLibraryType_1 = require("../validators/equipment/validateLibraryType");
 const readingEnum = { type: String, enum: equipment_constants_1.READING_NAMES };
 // Mongoose's enum validator refuses null unless null is one of the values.
 const optionalReading = { type: String, enum: [...equipment_constants_1.READING_NAMES, null], default: null };
 const severityBandSchema = new mongoose_1.Schema({
-    severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: true },
+    severity: { type: String, enum: [...equipmentSeverity_constants_1.SEVERITIES], required: true },
     threshold: { type: Number, required: true },
 }, { _id: false });
 exports.severityBandSchema = severityBandSchema;
@@ -151,7 +151,7 @@ const formRuleSchema = new mongoose_1.Schema({
     direction: { type: String, enum: [...equipment_constants_1.DIRECTIONS, null], default: null },
     factors: {
         type: [
-            new mongoose_1.Schema({ severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: true }, factor: { type: Number, required: true, min: 0 } }, { _id: false }),
+            new mongoose_1.Schema({ severity: { type: String, enum: [...equipmentSeverity_constants_1.SEVERITIES], required: true }, factor: { type: Number, required: true, min: 0 } }, { _id: false }),
         ],
         default: [],
     },

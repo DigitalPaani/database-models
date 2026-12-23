@@ -1,7 +1,7 @@
 import type { HydratedDocument, Model, Types } from 'mongoose';
 import mongoose, { Schema } from 'mongoose';
-import { SEVERITIES } from '../constants/closeTheLoop.constants';
-import type { Severity } from '../constants/closeTheLoop.constants';
+import { SEVERITIES } from '../constants/equipmentSeverity.constants';
+import type { Severity } from '../constants/equipmentSeverity.constants';
 import {
   ARCHETYPES,
   CADENCE_UNITS,

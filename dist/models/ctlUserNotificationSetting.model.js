@@ -42,7 +42,6 @@ const modeField = {
     required: true,
 };
 const modesSchema = new mongoose_1.Schema({
-    EMERGENCY: modeField,
     MAJOR: modeField,
     MINOR: modeField,
     CAUTION: modeField,
