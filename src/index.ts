@@ -333,6 +333,50 @@ import {
   UNIT_PROCESS_GROUP_KEYS,
   UnitProcessGroupKey,
 } from "./constants/unitProcess.constants";
+import {
+  CtlFlowModel,
+  ICtlFlow,
+  IFlowTask,
+  IFlowAnswer,
+  IFlowWork,
+  IFlowQuantity,
+  IFlowMaintenanceSchedule,
+  IFlowTrigger,
+  CtlFlowEntityKind,
+  CTL_FLOW_ENTITY_KINDS,
+  CTL_FLOW_TYPES,
+} from "./models/ctlFlow.model";
+import {
+  CtlTaskModel,
+  ICtlTask,
+  ICtlTaskSignoff,
+  ICtlTaskBlock,
+} from "./models/ctlTask.model";
+import {
+  CtlIssueModel,
+  ICtlIssue,
+  ICtlOrigin,
+} from "./models/ctlIssue.model";
+import {
+  CTL_STAGES,
+  CTL_ORIGIN_TYPES,
+  CTL_SEVERITY_TAGS,
+  CTL_ISSUE_STATUSES,
+  CTL_ISSUE_CREATED_USING,
+  CTL_TASK_TYPES,
+  CTL_TASK_STATUSES,
+  CTL_SIGNOFF_DECISIONS,
+  CTL_BLOCK_REASONS,
+  CtlStage,
+  CtlOriginType,
+  CtlSeverityTag,
+  CtlIssueStatus,
+  CtlIssueCreatedUsing,
+  CtlTaskType,
+  CtlTaskStatus,
+  CtlSignoffDecision,
+  CtlBlockReason,
+} from "./constants/ctlWork.constants";
 
 // Assign mongoose to mongooseDatabaseModels
 const mongooseDatabaseModels = mongoose;
@@ -463,6 +507,28 @@ export type {
   UnitProcessLibraryTypeDoc,
   UnitProcessLibraryTypeVersionDoc,
   UnitProcessGroupKey,
+  ICtlFlow,
+  IFlowTask,
+  IFlowAnswer,
+  IFlowWork,
+  IFlowQuantity,
+  IFlowMaintenanceSchedule,
+  IFlowTrigger,
+  CtlFlowEntityKind,
+  ICtlTask,
+  ICtlTaskSignoff,
+  ICtlTaskBlock,
+  ICtlIssue,
+  ICtlOrigin,
+  CtlStage,
+  CtlOriginType,
+  CtlSeverityTag,
+  CtlIssueStatus,
+  CtlIssueCreatedUsing,
+  CtlTaskType,
+  CtlTaskStatus,
+  CtlSignoffDecision,
+  CtlBlockReason,
 };
 
 // exports the models
@@ -586,4 +652,18 @@ export {
   UnitProcessLibraryTypeModel,
   UnitProcessLibraryTypeVersionModel,
   UNIT_PROCESS_GROUP_KEYS,
+  CtlFlowModel,
+  CTL_FLOW_ENTITY_KINDS,
+  CTL_FLOW_TYPES,
+  CtlTaskModel,
+  CtlIssueModel,
+  CTL_STAGES,
+  CTL_ORIGIN_TYPES,
+  CTL_SEVERITY_TAGS,
+  CTL_ISSUE_STATUSES,
+  CTL_ISSUE_CREATED_USING,
+  CTL_TASK_TYPES,
+  CTL_TASK_STATUSES,
+  CTL_SIGNOFF_DECISIONS,
+  CTL_BLOCK_REASONS,
 };
