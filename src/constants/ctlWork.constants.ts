@@ -49,8 +49,20 @@ export const CTL_TASK_TYPES = [
   "ROUTINE_WORK",
   "MANUAL_TESTING",
   "CALIBRATION",
+  /** Fixing what a diagnosis found: the flow library's remedial_maintenance. */
+  "REMEDIAL_MAINTENANCE",
 ] as const;
 export type CtlTaskType = (typeof CTL_TASK_TYPES)[number];
+
+/** The flow library's task types (ctlFlow's task.type), as the app's. Every writer maps them through this one table. */
+export const CTL_TASK_TYPE_FROM_LIBRARY: Readonly<Record<string, CtlTaskType>> = {
+  routine_check: "ROUTINE_CHECK",
+  remedial_maintenance: "REMEDIAL_MAINTENANCE",
+  preventative_maintenance: "PREVENTIVE_MAINTENANCE",
+  calibration: "CALIBRATION",
+  manual_testing: "MANUAL_TESTING",
+  routine_work: "ROUTINE_WORK",
+};
 
 /**
  * WAITING_FOR_SIGNOFF: every flow step is done but the task needs a lead's approval
@@ -76,3 +88,23 @@ export const CTL_BLOCK_REASONS = [
   "OTHER",
 ] as const;
 export type CtlBlockReason = (typeof CTL_BLOCK_REASONS)[number];
+
+/** What raised a work record. PLANT_CONFIG: a trigger plant configuration wrote at go live. */
+export const CTL_SOURCE_KINDS = ["PLANT_CONFIG"] as const;
+export type CtlSourceKind = (typeof CTL_SOURCE_KINDS)[number];
+
+/** The plant-config item behind the record: an imported alert or schedule, or one added at the plant. */
+export const CTL_SOURCE_ITEM_KINDS = ["ALERT", "ADDED_ALERT", "ADDED_TASK", "SCHEDULE"] as const;
+export type CtlSourceItemKind = (typeof CTL_SOURCE_ITEM_KINDS)[number];
+
+/** How much a task's lateness matters; the same three as CTL's own criticalities. */
+export const CTL_TASK_CRITICALITIES = ["CRITICAL", "ESSENTIAL", "STANDARD"] as const;
+export type CtlTaskCriticality = (typeof CTL_TASK_CRITICALITIES)[number];
+
+/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlows source CUSTOM). */
+export const CTL_LIBRARY_SOURCES = ["ONTOLOGY", "CUSTOM"] as const;
+export type CtlLibrarySource = (typeof CTL_LIBRARY_SOURCES)[number];
+
+/** How a root cause was found: an answer in the issue's flow named it, or a person picked it. */
+export const CTL_ROOT_CAUSE_VIAS = ["ANSWER", "MANUAL"] as const;
+export type CtlRootCauseVia = (typeof CTL_ROOT_CAUSE_VIAS)[number];

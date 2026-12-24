@@ -351,11 +351,17 @@ import {
   ICtlTask,
   ICtlTaskSignoff,
   ICtlTaskBlock,
+  ICtlFlowRef,
+  ICtlTaskSignal,
 } from "./models/ctlTask.model";
 import {
   CtlIssueModel,
   ICtlIssue,
   ICtlOrigin,
+  ICtlSource,
+  ICtlReading,
+  ICtlIssueSignal,
+  ICtlRootCause,
 } from "./models/ctlIssue.model";
 import {
   CTL_STAGES,
@@ -367,6 +373,12 @@ import {
   CTL_TASK_STATUSES,
   CTL_SIGNOFF_DECISIONS,
   CTL_BLOCK_REASONS,
+  CTL_TASK_TYPE_FROM_LIBRARY,
+  CTL_SOURCE_KINDS,
+  CTL_SOURCE_ITEM_KINDS,
+  CTL_TASK_CRITICALITIES,
+  CTL_LIBRARY_SOURCES,
+  CTL_ROOT_CAUSE_VIAS,
   CtlStage,
   CtlOriginType,
   CtlSeverityTag,
@@ -376,6 +388,11 @@ import {
   CtlTaskStatus,
   CtlSignoffDecision,
   CtlBlockReason,
+  CtlSourceKind,
+  CtlSourceItemKind,
+  CtlTaskCriticality,
+  CtlLibrarySource,
+  CtlRootCauseVia,
 } from "./constants/ctlWork.constants";
 
 // Assign mongoose to mongooseDatabaseModels
@@ -520,6 +537,12 @@ export type {
   ICtlTaskBlock,
   ICtlIssue,
   ICtlOrigin,
+  ICtlSource,
+  ICtlReading,
+  ICtlIssueSignal,
+  ICtlRootCause,
+  ICtlFlowRef,
+  ICtlTaskSignal,
   CtlStage,
   CtlOriginType,
   CtlSeverityTag,
@@ -529,6 +552,11 @@ export type {
   CtlTaskStatus,
   CtlSignoffDecision,
   CtlBlockReason,
+  CtlSourceKind,
+  CtlSourceItemKind,
+  CtlTaskCriticality,
+  CtlLibrarySource,
+  CtlRootCauseVia,
 };
 
 // exports the models
@@ -666,4 +694,10 @@ export {
   CTL_TASK_STATUSES,
   CTL_SIGNOFF_DECISIONS,
   CTL_BLOCK_REASONS,
+  CTL_TASK_TYPE_FROM_LIBRARY,
+  CTL_SOURCE_KINDS,
+  CTL_SOURCE_ITEM_KINDS,
+  CTL_TASK_CRITICALITIES,
+  CTL_LIBRARY_SOURCES,
+  CTL_ROOT_CAUSE_VIAS,
 };

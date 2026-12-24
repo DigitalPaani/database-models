@@ -1,6 +1,7 @@
 import type { Model, Types } from "mongoose";
 import mongoose from "mongoose";
-import { CtlIssueCreatedUsing, CtlIssueStatus, CtlOriginType, CtlSeverityTag, CtlStage } from "../constants/ctlWork.constants";
+import { CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
+import { ReadingTrend } from "../constants/closeTheLoop.constants";
 /**
  * CTL issues (collection `ctlIssues`): a problem at a plant (asset), raised by the system (AUTOMATIC)
  * or through an operator's report (MANUAL, with reportId). NOT_STARTED → STARTED → COMPLETED.
@@ -9,6 +10,53 @@ import { CtlIssueCreatedUsing, CtlIssueStatus, CtlOriginType, CtlSeverityTag, Ct
 export interface ICtlOrigin {
     type: CtlOriginType;
     id: Types.ObjectId | null;
+    /** The node's library code (a process type or an equipment class): with a symptom, it picks the flow that applies. */
+    entityType: string | null;
+}
+/** What raised a record, when the system did: the plant-config item and the trigger behind it. */
+export interface ICtlSource {
+    kind: CtlSourceKind;
+    plantId: Types.ObjectId;
+    itemKind: CtlSourceItemKind;
+    uid: string;
+    /** The rule of a graded alert that fired; null for a task. */
+    ruleUid: string | null;
+    /** The import the item came in with; null for one added at the plant. */
+    importId: Types.ObjectId | null;
+    triggerId: Types.ObjectId;
+    bindingId: Types.ObjectId | null;
+}
+/** A reading as CTL's ladder keeps it (ctlLadder.reading); unit is null when the formula has none. */
+export interface ICtlReading {
+    value: number;
+    unit: string | null;
+    band: string | null;
+    trend: ReadingTrend | null;
+}
+/** The condition behind an automatic issue, apart from the operator's status. */
+export interface ICtlIssueSignal {
+    firstFiredAt: Date;
+    lastFiredAt: Date;
+    clearedAt: Date | null;
+    active: boolean;
+    fireCount: number;
+    /** An event at or before it is not applied again, so a retried or a late report never counts twice. */
+    lastEventAt: Date;
+    reading: ICtlReading | null;
+}
+/** What was actually wrong. The operator UI writes it; name is copied, so a later rename leaves the record as it was. */
+export interface ICtlRootCause {
+    causeId: string;
+    source: CtlLibrarySource;
+    name: string | null;
+    via: CtlRootCauseVia;
+    /** The ctlFlows record whose answer named it (via ANSWER). */
+    flowId: Types.ObjectId | null;
+    taskId: string | null;
+    foundBy: Types.ObjectId;
+    foundAt: Date;
+    /** The cause's fix flow when it was found: work already started keeps it when the library changes later. */
+    fixFlowId: Types.ObjectId | null;
 }
 export interface ICtlIssue {
     _id: Types.ObjectId;
@@ -28,6 +76,18 @@ export interface ICtlIssue {
     completedAt: Date | null;
     /** The ctlFlows record this issue follows; null for now. */
     flowId: Types.ObjectId | null;
+    /** Null for an issue an operator raised. */
+    source: ICtlSource | null;
+    /** plantConfig:<plantId>:<uid> while the issue is open, so an alert holds one; null once it is completed. */
+    openKey: string | null;
+    signal: ICtlIssueSignal | null;
+    /** The highest severity of the alert's rules that fired while it was open. */
+    peakSeverityTag: CtlSeverityTag | null;
+    /** Why it fired: the alert's log message. */
+    description: string | null;
+    symptomId: string | null;
+    /** Null while the issue is still being diagnosed. */
+    rootCause: ICtlRootCause | null;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -36,6 +96,24 @@ export declare const ctlOriginSchema: mongoose.Schema<ICtlOrigin, Model<ICtlOrig
 } & {
     __v: number;
 }, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, ICtlOrigin, mongoose.Document<unknown, {}, mongoose.FlatRecord<ICtlOrigin>> & mongoose.FlatRecord<ICtlOrigin> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+export declare const ctlSourceSchema: mongoose.Schema<ICtlSource, Model<ICtlSource, any, any, any, mongoose.Document<unknown, any, ICtlSource> & ICtlSource & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, ICtlSource, mongoose.Document<unknown, {}, mongoose.FlatRecord<ICtlSource>> & mongoose.FlatRecord<ICtlSource> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+export declare const ctlReadingSchema: mongoose.Schema<ICtlReading, Model<ICtlReading, any, any, any, mongoose.Document<unknown, any, ICtlReading> & ICtlReading & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, ICtlReading, mongoose.Document<unknown, {}, mongoose.FlatRecord<ICtlReading>> & mongoose.FlatRecord<ICtlReading> & {
     _id: Types.ObjectId;
 } & {
     __v: number;
