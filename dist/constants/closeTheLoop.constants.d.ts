@@ -1,11 +1,12 @@
 import { RoleKey } from "./roles.constants";
-/** MAJOR rings phones and the hooter; MINOR and CAUTION go by WhatsApp only. */
-export declare const SEVERITIES: readonly ["MAJOR", "MINOR", "CAUTION"];
+/** EMERGENCY rings phones and the hooter as well; the others go by WhatsApp and in the app. */
+export declare const SEVERITIES: readonly ["EMERGENCY", "MAJOR", "MINOR", "CAUTION"];
 export type Severity = (typeof SEVERITIES)[number];
 export declare const SEVERITY_RANK: {
     readonly CAUTION: 0;
     readonly MINOR: 1;
     readonly MAJOR: 2;
+    readonly EMERGENCY: 3;
 };
 export declare const LADDER_STEPS: readonly ["OPENED", "NOT_STARTED", "OVERDUE", "OVERDUE_2X"];
 export type LadderStep = (typeof LADDER_STEPS)[number];
@@ -37,7 +38,7 @@ export type StartSource = (typeof START_SOURCES)[number];
 export declare const BROWSER_START_SOURCES: readonly ["APP", "LANDING"];
 /** The platform permission working an Issue needs, at the Issue's plant. */
 export declare const WORK_ISSUE_PERMISSION = "ops.issueSessions.create";
-export declare const ALWAYS_REACHES: readonly ["HANDED_TO_YOU", "APPROVAL_DECIDED", "APPROVALS_WAITING", "HELP_REQUESTS", "MAJOR"];
+export declare const ALWAYS_REACHES: readonly ["HANDED_TO_YOU", "APPROVAL_DECIDED", "APPROVALS_WAITING", "HELP_REQUESTS", "EMERGENCY", "MAJOR"];
 export type AlwaysReach = (typeof ALWAYS_REACHES)[number];
 export declare const DELIVERY_MODES: readonly ["NOW", "DIGEST", "OFF"];
 export type DeliveryMode = (typeof DELIVERY_MODES)[number];
@@ -102,7 +103,7 @@ export declare const HOOTER_DURATIONS: {
     readonly maxSec: 600;
     readonly presetsSec: readonly [30, 60, 90, 120, 180, 300, 600];
 };
-/** How long one send may wait on the providers. A Major goes out on the tightest clock. */
+/** How long one send may wait on the providers. An Emergency or a Major goes out on the tightest clock. */
 export declare const PROVIDER_BUDGET_MS: {
     readonly URGENT: 5000;
     readonly STANDARD: 15000;
@@ -173,7 +174,7 @@ export declare const FEED_PAGE_LIMIT = 100;
 export declare const FAILURE_WINDOW_MS: number;
 /** Browsers one person may keep allowed; the oldest makes way. */
 export declare const MAX_PUSH_DEVICES = 10;
-/** Names the Major alarm lists as being rung right now. */
+/** Names the full-screen alarm lists as being rung right now. */
 export declare const MAX_CALLING_NAMES = 5;
 /** A WhatsApp or SMS link opens for 24 hours after the alert went out (PM §9.2). */
 export declare const LANDING_LINK_TTL_MS: number;

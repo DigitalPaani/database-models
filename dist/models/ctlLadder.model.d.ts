@@ -40,7 +40,7 @@ export interface CtlLadderDoc {
     lastAlertSeverity: Severity | null;
     hooterFiredAt: Date | null;
     /**
-     * When someone pressed Start on a Major (the alarm's "Start and silence").
+     * When someone pressed Start on an Emergency (the alarm's "Start and silence").
      * Kept apart from the device's own acknowledgement on the HOOTER attempt: the
      * "hooter may not have sounded" watchdog must still hear about a device that
      * never answered, whoever tapped Start.

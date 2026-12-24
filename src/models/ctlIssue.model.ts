@@ -33,6 +33,8 @@ export interface ICtlIssue {
   severityTag: CtlSeverityTag;
   status: CtlIssueStatus;
   createdUsing: CtlIssueCreatedUsing;
+  /** The trigger component that raised it, which is how the trigger closes it again; null when a person did. */
+  triggerComponentId: Types.ObjectId | null;
   /** The operator's report that raised it; MANUAL issues only. */
   reportId: Types.ObjectId | null;
   createdBy: Types.ObjectId | null;
@@ -63,6 +65,7 @@ const ctlIssueSchema = new Schema<ICtlIssue>(
     severityTag: { type: String, enum: CTL_SEVERITY_TAGS, required: true },
     status: { type: String, enum: CTL_ISSUE_STATUSES, default: "NOT_STARTED" },
     createdUsing: { type: String, enum: CTL_ISSUE_CREATED_USING, required: true },
+    triggerComponentId: { type: Schema.Types.ObjectId, default: null },
     reportId: { type: Schema.Types.ObjectId, default: null },
     createdBy: { type: Schema.Types.ObjectId, default: null },
     startedBy: { type: Schema.Types.ObjectId, default: null },
@@ -76,6 +79,7 @@ const ctlIssueSchema = new Schema<ICtlIssue>(
 
 ctlIssueSchema.index({ assetId: 1, status: 1, createdAt: -1 });
 ctlIssueSchema.index({ assetId: 1, status: 1, completedAt: -1 });
+ctlIssueSchema.index({ triggerComponentId: 1, status: 1 });
 
 const CtlIssueModel: Model<ICtlIssue> = mongoose.model<ICtlIssue>(
   "CtlIssue",

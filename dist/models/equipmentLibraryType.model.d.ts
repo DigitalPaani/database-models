@@ -1,6 +1,6 @@
 import type { Model, Types } from 'mongoose';
 import mongoose from 'mongoose';
-import type { Severity } from '../constants/equipmentSeverity.constants';
+import type { Severity } from '../constants/closeTheLoop.constants';
 import type { Archetype, CadenceUnit, CriticalityTier, Direction, DueBasis, FormDerivation, FormMatch, FormRuleReads, PerformedBy, Programme, ReadingKind, ReadingName, WorkType } from '../constants/equipment.constants';
 /** A status reading (trip, flood, leak) fires at threshold 1, compared with ==. */
 export interface SeverityBand {

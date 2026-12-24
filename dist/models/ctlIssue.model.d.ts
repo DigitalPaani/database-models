@@ -19,6 +19,8 @@ export interface ICtlIssue {
     severityTag: CtlSeverityTag;
     status: CtlIssueStatus;
     createdUsing: CtlIssueCreatedUsing;
+    /** The trigger component that raised it, which is how the trigger closes it again; null when a person did. */
+    triggerComponentId: Types.ObjectId | null;
     /** The operator's report that raised it; MANUAL issues only. */
     reportId: Types.ObjectId | null;
     createdBy: Types.ObjectId | null;

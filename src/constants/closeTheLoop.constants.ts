@@ -1,12 +1,13 @@
 import { RoleKey } from "./roles.constants";
 
-/** MAJOR rings phones and the hooter; MINOR and CAUTION go by WhatsApp only. */
-export const SEVERITIES = ["MAJOR", "MINOR", "CAUTION"] as const;
+/** EMERGENCY rings phones and the hooter as well; the others go by WhatsApp and in the app. */
+export const SEVERITIES = ["EMERGENCY", "MAJOR", "MINOR", "CAUTION"] as const;
 export type Severity = (typeof SEVERITIES)[number];
 export const SEVERITY_RANK = {
   CAUTION: 0,
   MINOR: 1,
   MAJOR: 2,
+  EMERGENCY: 3,
 } as const satisfies Record<Severity, number>;
 
 export const LADDER_STEPS = [
@@ -77,6 +78,7 @@ export const ALWAYS_REACHES = [
   "APPROVAL_DECIDED",
   "APPROVALS_WAITING",
   "HELP_REQUESTS",
+  "EMERGENCY",
   "MAJOR",
 ] as const;
 export type AlwaysReach = (typeof ALWAYS_REACHES)[number];
@@ -171,6 +173,7 @@ export interface SeverityClock {
 }
 /** A trigger may set its own limits on an issue; these apply when it does not. */
 export const SEVERITY_CLOCKS: Readonly<Record<Severity, SeverityClock>> = {
+  EMERGENCY: { respondMs: 1 * HOUR_MS, finishMs: 4 * HOUR_MS },
   MAJOR: { respondMs: 1 * HOUR_MS, finishMs: 4 * HOUR_MS },
   MINOR: { respondMs: 8 * HOUR_MS, finishMs: 24 * HOUR_MS },
   CAUTION: { respondMs: 24 * HOUR_MS, finishMs: 72 * HOUR_MS },
@@ -203,7 +206,7 @@ export const HOOTER_DURATIONS = {
   presetsSec: [30, 60, 90, 120, 180, 300, 600],
 } as const;
 
-/** How long one send may wait on the providers. A Major goes out on the tightest clock. */
+/** How long one send may wait on the providers. An Emergency or a Major goes out on the tightest clock. */
 export const PROVIDER_BUDGET_MS = {
   URGENT: 5_000,
   STANDARD: 15_000,
@@ -282,7 +285,7 @@ export const FEED_PAGE_LIMIT = 100;
 export const FAILURE_WINDOW_MS = 7 * DAY_MS;
 /** Browsers one person may keep allowed; the oldest makes way. */
 export const MAX_PUSH_DEVICES = 10;
-/** Names the Major alarm lists as being rung right now. */
+/** Names the full-screen alarm lists as being rung right now. */
 export const MAX_CALLING_NAMES = 5;
 /** A WhatsApp or SMS link opens for 24 hours after the alert went out (PM §9.2). */
 export const LANDING_LINK_TTL_MS = 24 * HOUR_MS;

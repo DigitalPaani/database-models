@@ -48,6 +48,7 @@ const ctlIssueSchema = new mongoose_1.Schema({
     severityTag: { type: String, enum: ctlWork_constants_1.CTL_SEVERITY_TAGS, required: true },
     status: { type: String, enum: ctlWork_constants_1.CTL_ISSUE_STATUSES, default: "NOT_STARTED" },
     createdUsing: { type: String, enum: ctlWork_constants_1.CTL_ISSUE_CREATED_USING, required: true },
+    triggerComponentId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     reportId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     createdBy: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     startedBy: { type: mongoose_1.Schema.Types.ObjectId, default: null },
@@ -58,6 +59,7 @@ const ctlIssueSchema = new mongoose_1.Schema({
 }, { timestamps: true });
 ctlIssueSchema.index({ assetId: 1, status: 1, createdAt: -1 });
 ctlIssueSchema.index({ assetId: 1, status: 1, completedAt: -1 });
+ctlIssueSchema.index({ triggerComponentId: 1, status: 1 });
 const CtlIssueModel = mongoose_1.default.model("CtlIssue", ctlIssueSchema, "ctlIssues");
 exports.CtlIssueModel = CtlIssueModel;
 exports.default = CtlIssueModel;

@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.validateLibraryType = exports.eachItem = exports.formRuleRules = exports.conditionJobRules = exports.scheduleRules = exports.basisOf = exports.alertRules = exports.knownReading = exports.collectViolations = exports.under = void 0;
 exports.bandsProblem = bandsProblem;
 exports.patternProblem = patternProblem;
-const equipmentSeverity_constants_1 = require("../../constants/equipmentSeverity.constants");
+const closeTheLoop_constants_1 = require("../../constants/closeTheLoop.constants");
 const equipment_constants_1 = require("../../constants/equipment.constants");
 const under = (report, prefix) => (path, message, code) => report(`${prefix}.${path}`, message, code);
 exports.under = under;
@@ -34,7 +34,7 @@ function bandsProblem(bands, direction) {
             return `${b.severity} appears twice`;
         seen.add(b.severity);
     }
-    const ordered = [...bands].sort((a, b) => equipmentSeverity_constants_1.SEVERITY_RANK[a.severity] - equipmentSeverity_constants_1.SEVERITY_RANK[b.severity]);
+    const ordered = [...bands].sort((a, b) => closeTheLoop_constants_1.SEVERITY_RANK[a.severity] - closeTheLoop_constants_1.SEVERITY_RANK[b.severity]);
     for (let i = 1; i < ordered.length; i++) {
         const worse = ordered[i].threshold;
         const milder = ordered[i - 1].threshold;

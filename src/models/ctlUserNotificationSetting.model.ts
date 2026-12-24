@@ -32,6 +32,7 @@ const modeField = {
 
 const modesSchema = new Schema<SeverityModes>(
   {
+    EMERGENCY: modeField,
     MAJOR: modeField,
     MINOR: modeField,
     CAUTION: modeField,
