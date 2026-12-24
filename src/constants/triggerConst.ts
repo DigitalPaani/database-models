@@ -44,6 +44,9 @@ const TRIGGER_COMPONENT_TYPES = {
   notification: "NOTIFICATION",
   event: "EVENT",
   batch: "BATCH",
+  // Close the Loop: the issue or task a plant-configuration trigger raises (node-backend ctlIssueComponents, ctlTaskComponents).
+  ctlIssue: "CTL_ISSUE",
+  ctlTask: "CTL_TASK",
 };
 
 const COMMUNICATION_COMPONENT_TYPES = {

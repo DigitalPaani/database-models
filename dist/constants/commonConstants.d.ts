@@ -40,6 +40,8 @@ declare const _default: {
         notification: string;
         event: string;
         batch: string;
+        ctlIssue: string;
+        ctlTask: string;
     };
     COMMUNICATION_COMPONENT_TYPES: {
         email: string;

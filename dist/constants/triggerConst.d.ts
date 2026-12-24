@@ -39,6 +39,8 @@ declare const TRIGGER_COMPONENT_TYPES: {
     notification: string;
     event: string;
     batch: string;
+    ctlIssue: string;
+    ctlTask: string;
 };
 declare const COMMUNICATION_COMPONENT_TYPES: {
     email: string;
