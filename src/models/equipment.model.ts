@@ -10,8 +10,10 @@ interface ILayoutEquipment extends Document {
   assetId: string;
   nodeType: string;
   itemDetails: string | object;
+  derivedTags:string;
   equipmentType:string;
   category:string;
+  sourceCode:string;
   isArchived:boolean;
 }
 
@@ -20,11 +22,13 @@ const LayoutEquipments = new Schema(
     refId: String,
     assetId: String,
     nodeType: String,
+    sourceCode:String,
     category:String,
     equipmentType:{
       type: String,
       enum: VISUALIZATION_EQUIPMENT_TYPES_ENUMS
     },
+    derivedTags: String,
     itemDetails: {
       type: Schema.Types.Mixed,
       default: {},

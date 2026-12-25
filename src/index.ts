@@ -268,6 +268,71 @@ import { IVisualizationDefaultView, VisualizationDefaultViewModel} from './model
 import { TranslationsModel, ITranslation  } from "./models/translations.model";
 import { PlantSensorMappingModel, IPlantSensorMapping } from "./models/plant-sensor-mapping.model";
 import {
+  PlantModuleLicenceModel,
+  IPlantModuleLicence,
+} from "./models/plantModuleLicence.model";
+import {
+  ExceptionPermissionGrantModel,
+  IExceptionPermissionGrant,
+} from "./models/exceptionPermissionGrant.model";
+import {
+  PermissionAuditLogModel,
+  IPermissionAuditLog,
+  AuditChangeType,
+} from "./models/permissionAuditLog.model";
+import {
+  PermissionShadowLogModel,
+  IPermissionShadowLog,
+  ShadowVerdict,
+} from "./models/permissionShadowLog.model";
+import {
+  UserPermissionOverrideModel,
+  IUserPermissionOverride,
+} from "./models/userPermissionOverride.model";
+import {
+  UserPlantAssignmentModel,
+  IUserPlantAssignment,
+} from "./models/userPlantAssignment.model";
+import {
+  UserSessionModel,
+  IUserSession,
+  RevokeReason,
+} from "./models/userSession.model";
+import {
+  RoleTemplateModel,
+  RoleTemplateVersionModel,
+  IRoleTemplate,
+  IRoleTemplateVersion,
+} from "./models/roleTemplate.model";
+import {
+  EquipmentLibraryTypeModel,
+  EquipmentLibraryTypeDoc,
+} from "./models/equipmentLibraryType.model";
+import {
+  EquipmentLibraryTypeVersionModel,
+  EquipmentLibraryTypeVersionDoc,
+} from "./models/equipmentLibraryTypeVersion.model";
+import {
+  EquipmentRegistryModel,
+  EquipmentRegistryDoc,
+} from "./models/equipmentRegistry.model";
+import {
+  PlantTypeProfileModel,
+  PlantTypeProfileDoc,
+} from "./models/plantTypeProfile.model";
+import {
+  UnitProcessLibraryTypeModel,
+  UnitProcessLibraryTypeDoc,
+} from "./models/unitProcessLibraryType.model";
+import {
+  UnitProcessLibraryTypeVersionModel,
+  UnitProcessLibraryTypeVersionDoc,
+} from "./models/unitProcessLibraryTypeVersion.model";
+import {
+  UNIT_PROCESS_GROUP_KEYS,
+  UnitProcessGroupKey,
+} from "./constants/unitProcess.constants";
+import {
   CtlFlowModel,
   ICtlFlow,
   IFlowTask,
@@ -280,6 +345,54 @@ import {
   CTL_FLOW_ENTITY_KINDS,
   CTL_FLOW_TYPES,
 } from "./models/ctlFlow.model";
+import {
+  CtlTaskModel,
+  ICtlTask,
+  ICtlTaskSignoff,
+  ICtlTaskBlock,
+  ICtlFlowRef,
+  ICtlTaskSignal,
+} from "./models/ctlTask.model";
+import {
+  CtlIssueModel,
+  ICtlIssue,
+  ICtlOrigin,
+  ICtlSource,
+  ICtlReading,
+  ICtlIssueSignal,
+  ICtlRootCause,
+} from "./models/ctlIssue.model";
+import {
+  CTL_STAGES,
+  CTL_ORIGIN_TYPES,
+  CTL_SEVERITY_TAGS,
+  CTL_ISSUE_STATUSES,
+  CTL_ISSUE_CREATED_USING,
+  CTL_TASK_TYPES,
+  CTL_TASK_STATUSES,
+  CTL_SIGNOFF_DECISIONS,
+  CTL_BLOCK_REASONS,
+  CTL_TASK_TYPE_FROM_LIBRARY,
+  CTL_SOURCE_KINDS,
+  CTL_SOURCE_ITEM_KINDS,
+  CTL_TASK_CRITICALITIES,
+  CTL_LIBRARY_SOURCES,
+  CTL_ROOT_CAUSE_VIAS,
+  CtlStage,
+  CtlOriginType,
+  CtlSeverityTag,
+  CtlIssueStatus,
+  CtlIssueCreatedUsing,
+  CtlTaskType,
+  CtlTaskStatus,
+  CtlSignoffDecision,
+  CtlBlockReason,
+  CtlSourceKind,
+  CtlSourceItemKind,
+  CtlTaskCriticality,
+  CtlLibrarySource,
+  CtlRootCauseVia,
+} from "./constants/ctlWork.constants";
 
 // Assign mongoose to mongooseDatabaseModels
 const mongooseDatabaseModels = mongoose;
@@ -391,6 +504,25 @@ export type {
   IVisualizationDefaultView,
   ITranslation,
   IPlantSensorMapping,
+  IPlantModuleLicence,
+  IExceptionPermissionGrant,
+  IPermissionAuditLog,
+  AuditChangeType,
+  IPermissionShadowLog,
+  ShadowVerdict,
+  IUserPermissionOverride,
+  IUserPlantAssignment,
+  IUserSession,
+  RevokeReason,
+  IRoleTemplate,
+  IRoleTemplateVersion,
+  EquipmentLibraryTypeDoc,
+  EquipmentLibraryTypeVersionDoc,
+  EquipmentRegistryDoc,
+  PlantTypeProfileDoc,
+  UnitProcessLibraryTypeDoc,
+  UnitProcessLibraryTypeVersionDoc,
+  UnitProcessGroupKey,
   ICtlFlow,
   IFlowTask,
   IFlowAnswer,
@@ -399,6 +531,31 @@ export type {
   IFlowMaintenanceSchedule,
   IFlowTrigger,
   CtlFlowEntityKind,
+  ICtlTask,
+  ICtlTaskSignoff,
+  ICtlTaskBlock,
+  ICtlIssue,
+  ICtlOrigin,
+  ICtlSource,
+  ICtlReading,
+  ICtlIssueSignal,
+  ICtlRootCause,
+  ICtlFlowRef,
+  ICtlTaskSignal,
+  CtlStage,
+  CtlOriginType,
+  CtlSeverityTag,
+  CtlIssueStatus,
+  CtlIssueCreatedUsing,
+  CtlTaskType,
+  CtlTaskStatus,
+  CtlSignoffDecision,
+  CtlBlockReason,
+  CtlSourceKind,
+  CtlSourceItemKind,
+  CtlTaskCriticality,
+  CtlLibrarySource,
+  CtlRootCauseVia,
 };
 
 // exports the models
@@ -506,7 +663,40 @@ export {
   VisualizationDefaultViewModel,
   TranslationsModel,
   PlantSensorMappingModel,
+  PlantModuleLicenceModel,
+  ExceptionPermissionGrantModel,
+  PermissionAuditLogModel,
+  PermissionShadowLogModel,
+  UserPermissionOverrideModel,
+  UserPlantAssignmentModel,
+  UserSessionModel,
+  RoleTemplateModel,
+  RoleTemplateVersionModel,
+  EquipmentLibraryTypeModel,
+  EquipmentLibraryTypeVersionModel,
+  EquipmentRegistryModel,
+  PlantTypeProfileModel,
+  UnitProcessLibraryTypeModel,
+  UnitProcessLibraryTypeVersionModel,
+  UNIT_PROCESS_GROUP_KEYS,
   CtlFlowModel,
   CTL_FLOW_ENTITY_KINDS,
   CTL_FLOW_TYPES,
+  CtlTaskModel,
+  CtlIssueModel,
+  CTL_STAGES,
+  CTL_ORIGIN_TYPES,
+  CTL_SEVERITY_TAGS,
+  CTL_ISSUE_STATUSES,
+  CTL_ISSUE_CREATED_USING,
+  CTL_TASK_TYPES,
+  CTL_TASK_STATUSES,
+  CTL_SIGNOFF_DECISIONS,
+  CTL_BLOCK_REASONS,
+  CTL_TASK_TYPE_FROM_LIBRARY,
+  CTL_SOURCE_KINDS,
+  CTL_SOURCE_ITEM_KINDS,
+  CTL_TASK_CRITICALITIES,
+  CTL_LIBRARY_SOURCES,
+  CTL_ROOT_CAUSE_VIAS,
 };
