@@ -212,6 +212,14 @@ const triggerSchema = new Schema<IFlowTrigger>(
   { _id: false }
 );
 
+const startedBySchema = new Schema<ICtlFlow["startedBy"]>(
+  {
+    maintenanceSchedules: { type: [maintenanceScheduleSchema], default: [] },
+    taskFlows: { type: [triggerSchema], default: [] },
+  },
+  { _id: false }
+);
+
 const ctlFlowSchema = new Schema<ICtlFlow>(
   {
     contractVersion: { type: String, required: true, trim: true },
@@ -225,13 +233,7 @@ const ctlFlowSchema = new Schema<ICtlFlow>(
     tasks: { type: [flowTaskSchema], default: [] },
     work: { type: workSchema, default: null },
     startedBy: {
-      type: new Schema(
-        {
-          maintenanceSchedules: { type: [maintenanceScheduleSchema], default: [] },
-          taskFlows: { type: [triggerSchema], default: [] },
-        },
-        { _id: false }
-      ),
+      type: startedBySchema,
       default: () => ({ maintenanceSchedules: [], taskFlows: [] }),
     },
   },
@@ -258,4 +260,8 @@ export {
   CtlFlowEntityKind,
   CTL_FLOW_ENTITY_KINDS,
   CTL_FLOW_TYPES,
+  // Our own flows (ctlFlowsLibrary) are made of the same parts.
+  flowTaskSchema,
+  startedBySchema,
+  workSchema,
 };

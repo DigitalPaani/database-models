@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CTL_FLOW_TYPES = exports.CTL_FLOW_ENTITY_KINDS = exports.CtlFlowModel = void 0;
+exports.workSchema = exports.startedBySchema = exports.flowTaskSchema = exports.CTL_FLOW_TYPES = exports.CTL_FLOW_ENTITY_KINDS = exports.CtlFlowModel = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 /**
  * CTL flows (collection `ctlFlows`): the ready-made steps an operator follows for a unit process type (activated_sludge,
@@ -84,6 +84,7 @@ const flowTaskSchema = new mongoose_1.Schema({
     requiresVerification: { type: Boolean, default: false },
     opens: { type: [String], default: [] },
 }, { _id: false });
+exports.flowTaskSchema = flowTaskSchema;
 const workSchema = new mongoose_1.Schema({
     labourHours: { type: Number, default: null },
     parts: { type: mongoose_1.Schema.Types.Mixed, default: null },
@@ -91,6 +92,7 @@ const workSchema = new mongoose_1.Schema({
     statutory: { type: Boolean, default: false },
     requiresVerification: { type: Boolean, default: false },
 }, { _id: false });
+exports.workSchema = workSchema;
 const quantityIntervalsSchema = new mongoose_1.Schema({
     critical: { type: quantitySchema, required: true },
     essential: { type: quantitySchema, required: true },
@@ -119,6 +121,11 @@ const triggerSchema = new mongoose_1.Schema({
     appliesIf: { type: mongoose_1.Schema.Types.Mixed, default: null },
     symptomId: { type: String, required: true },
 }, { _id: false });
+const startedBySchema = new mongoose_1.Schema({
+    maintenanceSchedules: { type: [maintenanceScheduleSchema], default: [] },
+    taskFlows: { type: [triggerSchema], default: [] },
+}, { _id: false });
+exports.startedBySchema = startedBySchema;
 const ctlFlowSchema = new mongoose_1.Schema({
     contractVersion: { type: String, required: true, trim: true },
     entityKind: { type: String, enum: CTL_FLOW_ENTITY_KINDS, required: true },
@@ -131,10 +138,7 @@ const ctlFlowSchema = new mongoose_1.Schema({
     tasks: { type: [flowTaskSchema], default: [] },
     work: { type: workSchema, default: null },
     startedBy: {
-        type: new mongoose_1.Schema({
-            maintenanceSchedules: { type: [maintenanceScheduleSchema], default: [] },
-            taskFlows: { type: [triggerSchema], default: [] },
-        }, { _id: false }),
+        type: startedBySchema,
         default: () => ({ maintenanceSchedules: [], taskFlows: [] }),
     },
 }, { timestamps: true });

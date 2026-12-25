@@ -345,6 +345,10 @@ import {
   CTL_FLOW_ENTITY_KINDS,
   CTL_FLOW_TYPES,
 } from "./models/ctlFlow.model";
+import { CtlEquipmentLibraryModel, CtlEquipmentLibraryDoc } from "./models/ctlEquipmentLibrary.model";
+import { CtlUnitProcessLibraryModel, CtlUnitProcessLibraryDoc } from "./models/ctlUnitProcessLibrary.model";
+import { CtlFlowsLibraryModel, CtlFlowsLibraryDoc } from "./models/ctlFlowsLibrary.model";
+import { CtlRootCauseLibraryModel, CtlRootCauseLibraryDoc } from "./models/ctlRootCauseLibrary.model";
 import {
   CtlTaskModel,
   ICtlTask,
@@ -531,6 +535,10 @@ export type {
   IFlowMaintenanceSchedule,
   IFlowTrigger,
   CtlFlowEntityKind,
+  CtlEquipmentLibraryDoc,
+  CtlUnitProcessLibraryDoc,
+  CtlFlowsLibraryDoc,
+  CtlRootCauseLibraryDoc,
   ICtlTask,
   ICtlTaskSignoff,
   ICtlTaskBlock,
@@ -682,6 +690,10 @@ export {
   CtlFlowModel,
   CTL_FLOW_ENTITY_KINDS,
   CTL_FLOW_TYPES,
+  CtlEquipmentLibraryModel,
+  CtlUnitProcessLibraryModel,
+  CtlFlowsLibraryModel,
+  CtlRootCauseLibraryModel,
   CtlTaskModel,
   CtlIssueModel,
   CTL_STAGES,

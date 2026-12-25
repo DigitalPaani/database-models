@@ -1,4 +1,5 @@
 import type { Document, Model, Types } from "mongoose";
+import mongoose from "mongoose";
 /**
  * CTL flows (collection `ctlFlows`): the ready-made steps an operator follows for a unit process type (activated_sludge,
  * anaerobic_treatment, …) or an equipment class (Blower, Motor, …), with what starts them
@@ -107,6 +108,54 @@ interface ICtlFlow extends Document {
     createdAt: Date;
     updatedAt: Date;
 }
+declare const flowTaskSchema: mongoose.Schema<IFlowTask, Model<IFlowTask, any, any, any, Document<unknown, any, IFlowTask> & IFlowTask & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, IFlowTask, Document<unknown, {}, mongoose.FlatRecord<IFlowTask>> & mongoose.FlatRecord<IFlowTask> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+declare const workSchema: mongoose.Schema<IFlowWork, Model<IFlowWork, any, any, any, Document<unknown, any, IFlowWork> & IFlowWork & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, IFlowWork, Document<unknown, {}, mongoose.FlatRecord<IFlowWork>> & mongoose.FlatRecord<IFlowWork> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
+declare const startedBySchema: mongoose.Schema<{
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}, Model<{
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}, any, any, any, Document<unknown, any, {
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}> & {
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+} & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}, Document<unknown, {}, mongoose.FlatRecord<{
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}>> & mongoose.FlatRecord<{
+    maintenanceSchedules: IFlowMaintenanceSchedule[];
+    taskFlows: IFlowTrigger[];
+}> & {
+    _id: Types.ObjectId;
+} & {
+    __v: number;
+}>;
 declare const CtlFlowModel: Model<ICtlFlow>;
-export { CtlFlowModel, ICtlFlow, IFlowTask, IFlowAnswer, IFlowWork, IFlowQuantity, IFlowMaintenanceSchedule, IFlowTrigger, CtlFlowEntityKind, CTL_FLOW_ENTITY_KINDS, CTL_FLOW_TYPES, };
+export { CtlFlowModel, ICtlFlow, IFlowTask, IFlowAnswer, IFlowWork, IFlowQuantity, IFlowMaintenanceSchedule, IFlowTrigger, CtlFlowEntityKind, CTL_FLOW_ENTITY_KINDS, CTL_FLOW_TYPES, flowTaskSchema, startedBySchema, workSchema, };
 //# sourceMappingURL=ctlFlow.model.d.ts.map
