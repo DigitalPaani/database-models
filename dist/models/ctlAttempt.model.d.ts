@@ -1,8 +1,9 @@
 import type { Model, Types } from "mongoose";
-import { Channel, LadderStep, Language, RouteReason, Severity } from "../constants/closeTheLoop.constants";
+import { Channel, LadderStep, Language, RouteReason, Severity, TaskStep } from "../constants/closeTheLoop.constants";
+import type { CtlTaskCriticality } from "../constants/ctlWork.constants";
 export declare const ATTEMPT_STATUSES: readonly ["PENDING", "SENDING", "SENT", "FAILED", "DEAD", "ACKED", "UNACKED"];
 export type AttemptStatus = (typeof ATTEMPT_STATUSES)[number];
-export declare const ATTEMPT_KINDS: readonly ["LADDER", "NAMED", "WATCHDOG", "COVERAGE", "DIGEST"];
+export declare const ATTEMPT_KINDS: readonly ["LADDER", "NAMED", "WATCHDOG", "COVERAGE", "DIGEST", "TASK"];
 export type AttemptKind = (typeof ATTEMPT_KINDS)[number];
 export interface AttemptPayload {
     to: string;
@@ -24,8 +25,11 @@ export interface CtlAttemptDoc {
     plantId: Types.ObjectId | null;
     userId: Types.ObjectId | null;
     channel: Channel;
-    severity: Severity;
-    step: LadderStep;
+    /** Null on a TASK message, which has a criticality instead. */
+    severity: Severity | null;
+    taskId?: Types.ObjectId | null;
+    criticality?: CtlTaskCriticality | null;
+    step: LadderStep | TaskStep;
     generation: number;
     reason: RouteReason;
     status: AttemptStatus;

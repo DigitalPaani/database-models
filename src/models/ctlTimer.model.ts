@@ -3,6 +3,8 @@ import mongoose, { Schema } from "mongoose";
 import {
   DAY_MS,
   LADDER_STEPS,
+  TASK_STEPS,
+  TaskStep,
   TimedStep,
 } from "../constants/closeTheLoop.constants";
 
@@ -11,6 +13,7 @@ export const TIMER_KINDS = [
   "DIGEST",
   "SWEEP",
   "HOOTER_WATCHDOG",
+  "TASK_STEP",
 ] as const;
 export type TimerKind = (typeof TIMER_KINDS)[number];
 
@@ -29,8 +32,11 @@ export interface CtlTimerDoc {
   kind: TimerKind;
   ladderId: Types.ObjectId | null;
   issueId: Types.ObjectId | null;
+  /** TASK_STEP timers only. */
+  taskId?: Types.ObjectId | null;
   plantId: Types.ObjectId | null;
-  step: TimedStep | null;
+  step: TimedStep | TaskStep | null;
+  /** The ladder's generation; on a TASK_STEP timer, which repeat it is (0 for the fixed steps). */
   generation: number;
   dueAt: Date;
   status: TimerStatus;
@@ -51,8 +57,9 @@ const ctlTimerSchema = new Schema<CtlTimerDoc>(
     kind: { type: String, enum: [...TIMER_KINDS], required: true },
     ladderId: { type: Schema.Types.ObjectId, default: null },
     issueId: { type: Schema.Types.ObjectId, default: null },
+    taskId: { type: Schema.Types.ObjectId, default: null },
     plantId: { type: Schema.Types.ObjectId, default: null },
-    step: { type: String, enum: [...LADDER_STEPS, null], default: null },
+    step: { type: String, enum: [...LADDER_STEPS, ...TASK_STEPS, null], default: null },
     generation: { type: Number, required: true, default: 0 },
     dueAt: { type: Date, required: true },
     status: {

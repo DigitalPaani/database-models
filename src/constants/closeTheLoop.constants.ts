@@ -17,6 +17,10 @@ export const LADDER_STEPS = [
   "CHRONIC",
 ] as const;
 export type LadderStep = (typeof LADDER_STEPS)[number];
+
+/** A late task's steps, from its due time: a reminder, the same again until it is done, the Leads, the Senior Leads. */
+export const TASK_STEPS = ["REMINDER", "REPEAT", "LEAD", "SENIOR_LEAD"] as const;
+export type TaskStep = (typeof TASK_STEPS)[number];
 export const STEP_RANK = {
   OPENED: 0,
   NOT_STARTED: 1,

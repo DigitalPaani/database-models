@@ -33,10 +33,19 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LADDER_STATUSES = void 0;
+exports.LADDER_SUBJECTS = exports.LADDER_STATUSES = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
+const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 exports.LADDER_STATUSES = ["OPEN", "CLOSED"];
+/** What a ladder is about. A row written before tasks had ladders carries none, and is an issue's. */
+exports.LADDER_SUBJECTS = ["ISSUE", "TASK"];
+function forTask() {
+    return this.subject === "TASK";
+}
+function forIssue() {
+    return this.subject !== "TASK";
+}
 const readingSchema = new mongoose_1.Schema({
     value: { type: Number, required: true },
     unit: { type: String, default: "" },
@@ -44,20 +53,24 @@ const readingSchema = new mongoose_1.Schema({
     trend: { type: String, enum: [...closeTheLoop_constants_1.READING_TRENDS, null], default: null },
 }, { _id: false });
 const ctlLadderSchema = new mongoose_1.Schema({
-    issueId: { type: mongoose_1.Schema.Types.ObjectId, required: true },
+    subject: { type: String, enum: [...exports.LADDER_SUBJECTS], required: true, default: "ISSUE" },
+    issueId: { type: mongoose_1.Schema.Types.ObjectId, required: forIssue },
+    taskId: { type: mongoose_1.Schema.Types.ObjectId, required: forTask },
+    criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES], required: forTask },
+    dueAt: { type: Date, required: forTask },
     plantId: { type: mongoose_1.Schema.Types.ObjectId, ref: "Plant", required: true },
     title: { type: String, required: true, default: "" },
     // Not required: Mongoose refuses '' for a required string, and a plant with no name
     // on the platform reads back as '' — every open at that plant would fail.
     plantName: { type: String, default: "" },
-    severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: true },
-    peakSeverity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: true },
+    severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: forIssue },
+    peakSeverity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: forIssue },
     openedAt: { type: Date, required: true },
     anchorAt: { type: Date, required: true },
     generation: { type: Number, required: true, default: 1 },
     currentStep: {
         type: String,
-        enum: [...closeTheLoop_constants_1.LADDER_STEPS],
+        enum: [...closeTheLoop_constants_1.LADDER_STEPS, ...closeTheLoop_constants_1.TASK_STEPS],
         required: true,
         default: "OPENED",
     },
@@ -92,7 +105,12 @@ const ctlLadderSchema = new mongoose_1.Schema({
 }, {
     timestamps: true,
 });
-ctlLadderSchema.index({ issueId: 1 }, { unique: true, partialFilterExpression: { status: "OPEN" } });
+// One open ladder an issue. Asking for an issue id keeps task ladders out, which have none and would all collide on
+// it. The key differs from the first version of this index ({ issueId: 1 }) so both can be built side by side; the old
+// one still refuses a second open task ladder until node-backend's migrateCtlLadderIndexes drops it.
+ctlLadderSchema.index({ issueId: 1, status: 1 }, { unique: true, partialFilterExpression: { status: "OPEN", issueId: { $type: "objectId" } } });
+// One ladder a task, open or closed: a report repeated after the task is done must not start its reminders again.
+ctlLadderSchema.index({ taskId: 1 }, { unique: true, partialFilterExpression: { taskId: { $type: "objectId" } } });
 ctlLadderSchema.index({ issueId: 1, createdAt: -1 });
 const CtlLadderModel = mongoose_1.default.model("CtlLadder", ctlLadderSchema, "ctlLadders");
 exports.default = CtlLadderModel;

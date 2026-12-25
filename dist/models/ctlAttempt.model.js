@@ -36,6 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ATTEMPT_KINDS = exports.ATTEMPT_STATUSES = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
+const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 exports.ATTEMPT_STATUSES = [
     "PENDING",
     "SENDING",
@@ -51,8 +52,15 @@ exports.ATTEMPT_KINDS = [
     "WATCHDOG",
     "COVERAGE",
     "DIGEST",
+    "TASK",
 ];
 const ATTEMPT_RETENTION_SECONDS = (90 * closeTheLoop_constants_1.DAY_MS) / 1000;
+function aboutTask() {
+    return this.kind === "TASK";
+}
+function notAboutTask() {
+    return this.kind !== "TASK";
+}
 const payloadSchema = new mongoose_1.Schema({
     to: { type: String, required: true },
     language: { type: String, enum: [...closeTheLoop_constants_1.LANGUAGES], required: true },
@@ -71,8 +79,10 @@ const ctlAttemptSchema = new mongoose_1.Schema({
     plantId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     userId: { type: mongoose_1.Schema.Types.ObjectId, ref: "NewUser", default: null },
     channel: { type: String, enum: [...closeTheLoop_constants_1.CHANNELS], required: true },
-    severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES], required: true },
-    step: { type: String, enum: [...closeTheLoop_constants_1.LADDER_STEPS], required: true },
+    severity: { type: String, enum: [...closeTheLoop_constants_1.SEVERITIES, null], required: notAboutTask },
+    taskId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES, null], default: null, required: aboutTask },
+    step: { type: String, enum: [...closeTheLoop_constants_1.LADDER_STEPS, ...closeTheLoop_constants_1.TASK_STEPS], required: true },
     generation: { type: Number, required: true },
     reason: { type: String, enum: [...closeTheLoop_constants_1.ROUTE_REASONS], required: true },
     status: {

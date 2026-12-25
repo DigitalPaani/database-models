@@ -12,7 +12,11 @@ import {
   RouteReason,
   SEVERITIES,
   Severity,
+  TASK_STEPS,
+  TaskStep,
 } from "../constants/closeTheLoop.constants";
+import { CTL_TASK_CRITICALITIES } from "../constants/ctlWork.constants";
+import type { CtlTaskCriticality } from "../constants/ctlWork.constants";
 
 export const ATTEMPT_STATUSES = [
   "PENDING",
@@ -31,6 +35,7 @@ export const ATTEMPT_KINDS = [
   "WATCHDOG",
   "COVERAGE",
   "DIGEST",
+  "TASK",
 ] as const;
 export type AttemptKind = (typeof ATTEMPT_KINDS)[number];
 
@@ -55,8 +60,11 @@ export interface CtlAttemptDoc {
   plantId: Types.ObjectId | null;
   userId: Types.ObjectId | null;
   channel: Channel;
-  severity: Severity;
-  step: LadderStep;
+  /** Null on a TASK message, which has a criticality instead. */
+  severity: Severity | null;
+  taskId?: Types.ObjectId | null;
+  criticality?: CtlTaskCriticality | null;
+  step: LadderStep | TaskStep;
   generation: number;
   reason: RouteReason;
   status: AttemptStatus;
@@ -75,6 +83,13 @@ export interface CtlAttemptDoc {
 }
 
 const ATTEMPT_RETENTION_SECONDS = (90 * DAY_MS) / 1000;
+
+function aboutTask(this: CtlAttemptDoc): boolean {
+  return this.kind === "TASK";
+}
+function notAboutTask(this: CtlAttemptDoc): boolean {
+  return this.kind !== "TASK";
+}
 
 const payloadSchema = new Schema<AttemptPayload>(
   {
@@ -99,8 +114,10 @@ const ctlAttemptSchema = new Schema<CtlAttemptDoc>(
     plantId: { type: Schema.Types.ObjectId, default: null },
     userId: { type: Schema.Types.ObjectId, ref: "NewUser", default: null },
     channel: { type: String, enum: [...CHANNELS], required: true },
-    severity: { type: String, enum: [...SEVERITIES], required: true },
-    step: { type: String, enum: [...LADDER_STEPS], required: true },
+    severity: { type: String, enum: [...SEVERITIES, null], required: notAboutTask },
+    taskId: { type: Schema.Types.ObjectId, default: null },
+    criticality: { type: String, enum: [...CTL_TASK_CRITICALITIES, null], default: null, required: aboutTask },
+    step: { type: String, enum: [...LADDER_STEPS, ...TASK_STEPS], required: true },
     generation: { type: Number, required: true },
     reason: { type: String, enum: [...ROUTE_REASONS], required: true },
     status: {

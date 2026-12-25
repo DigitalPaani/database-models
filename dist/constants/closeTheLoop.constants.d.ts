@@ -9,6 +9,9 @@ export declare const SEVERITY_RANK: {
 };
 export declare const LADDER_STEPS: readonly ["OPENED", "NOT_STARTED", "OVERDUE", "OVERDUE_2X", "CHRONIC"];
 export type LadderStep = (typeof LADDER_STEPS)[number];
+/** A late task's steps, from its due time: a reminder, the same again until it is done, the Leads, the Senior Leads. */
+export declare const TASK_STEPS: readonly ["REMINDER", "REPEAT", "LEAD", "SENIOR_LEAD"];
+export type TaskStep = (typeof TASK_STEPS)[number];
 export declare const STEP_RANK: {
     readonly OPENED: 0;
     readonly NOT_STARTED: 1;

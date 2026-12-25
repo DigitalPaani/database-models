@@ -41,6 +41,7 @@ exports.TIMER_KINDS = [
     "DIGEST",
     "SWEEP",
     "HOOTER_WATCHDOG",
+    "TASK_STEP",
 ];
 exports.TIMER_STATUSES = [
     "PENDING",
@@ -55,8 +56,9 @@ const ctlTimerSchema = new mongoose_1.Schema({
     kind: { type: String, enum: [...exports.TIMER_KINDS], required: true },
     ladderId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     issueId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    taskId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     plantId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
-    step: { type: String, enum: [...closeTheLoop_constants_1.LADDER_STEPS, null], default: null },
+    step: { type: String, enum: [...closeTheLoop_constants_1.LADDER_STEPS, ...closeTheLoop_constants_1.TASK_STEPS, null], default: null },
     generation: { type: Number, required: true, default: 0 },
     dueAt: { type: Date, required: true },
     status: {
