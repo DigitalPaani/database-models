@@ -101,10 +101,14 @@ export type CtlSourceItemKind = (typeof CTL_SOURCE_ITEM_KINDS)[number];
 export const CTL_TASK_CRITICALITIES = ["CRITICAL", "ESSENTIAL", "STANDARD"] as const;
 export type CtlTaskCriticality = (typeof CTL_TASK_CRITICALITIES)[number];
 
-/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlows source CUSTOM). */
+/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlowsLibrary, ctlRootCauseLibrary). */
 export const CTL_LIBRARY_SOURCES = ["ONTOLOGY", "CUSTOM"] as const;
 export type CtlLibrarySource = (typeof CTL_LIBRARY_SOURCES)[number];
 
 /** How a root cause was found: an answer in the issue's flow named it, or a person picked it. */
 export const CTL_ROOT_CAUSE_VIAS = ["ANSWER", "MANUAL"] as const;
 export type CtlRootCauseVia = (typeof CTL_ROOT_CAUSE_VIAS)[number];
+
+/** A walk through a flow: its steps are still being answered, or its last one has been. */
+export const CTL_FLOW_PROGRESS_STATUSES = ["IN_PROGRESS", "DONE"] as const;
+export type CtlFlowProgressStatus = (typeof CTL_FLOW_PROGRESS_STATUSES)[number];

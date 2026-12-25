@@ -39,10 +39,13 @@ export type CtlSourceItemKind = (typeof CTL_SOURCE_ITEM_KINDS)[number];
 /** How much a task's lateness matters; the same three as CTL's own criticalities. */
 export declare const CTL_TASK_CRITICALITIES: readonly ["CRITICAL", "ESSENTIAL", "STANDARD"];
 export type CtlTaskCriticality = (typeof CTL_TASK_CRITICALITIES)[number];
-/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlows source CUSTOM). */
+/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlowsLibrary, ctlRootCauseLibrary). */
 export declare const CTL_LIBRARY_SOURCES: readonly ["ONTOLOGY", "CUSTOM"];
 export type CtlLibrarySource = (typeof CTL_LIBRARY_SOURCES)[number];
 /** How a root cause was found: an answer in the issue's flow named it, or a person picked it. */
 export declare const CTL_ROOT_CAUSE_VIAS: readonly ["ANSWER", "MANUAL"];
 export type CtlRootCauseVia = (typeof CTL_ROOT_CAUSE_VIAS)[number];
+/** A walk through a flow: its steps are still being answered, or its last one has been. */
+export declare const CTL_FLOW_PROGRESS_STATUSES: readonly ["IN_PROGRESS", "DONE"];
+export type CtlFlowProgressStatus = (typeof CTL_FLOW_PROGRESS_STATUSES)[number];
 //# sourceMappingURL=ctlWork.constants.d.ts.map

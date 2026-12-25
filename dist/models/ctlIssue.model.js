@@ -37,6 +37,7 @@ exports.CtlIssueModel = exports.ctlReadingSchema = exports.ctlSourceSchema = exp
 const mongoose_1 = __importStar(require("mongoose"));
 const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
+const ctlFlowProgress_schemas_1 = require("./ctlFlowProgress.schemas");
 exports.ctlOriginSchema = new mongoose_1.Schema({
     type: { type: String, enum: ctlWork_constants_1.CTL_ORIGIN_TYPES, required: true },
     id: { type: mongoose_1.Schema.Types.ObjectId, default: null },
@@ -72,11 +73,11 @@ const rootCauseSchema = new mongoose_1.Schema({
     source: { type: String, enum: ctlWork_constants_1.CTL_LIBRARY_SOURCES, required: true },
     name: { type: String, default: null },
     via: { type: String, enum: ctlWork_constants_1.CTL_ROOT_CAUSE_VIAS, required: true },
-    flowId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    flowRef: { type: ctlFlowProgress_schemas_1.ctlFlowRefSchema, default: null },
     taskId: { type: String, default: null },
     foundBy: { type: mongoose_1.Schema.Types.ObjectId, required: true },
     foundAt: { type: Date, required: true },
-    fixFlowId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    fixFlowRef: { type: ctlFlowProgress_schemas_1.ctlFlowRefSchema, default: null },
 }, { _id: false });
 const ctlIssueSchema = new mongoose_1.Schema({
     assetId: { type: mongoose_1.Schema.Types.ObjectId, required: true },
@@ -93,6 +94,9 @@ const ctlIssueSchema = new mongoose_1.Schema({
     completedBy: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     completedAt: { type: Date, default: null },
     flowId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    flowRef: { type: ctlFlowProgress_schemas_1.ctlFlowRefSchema, default: null },
+    flowProgress: { type: ctlFlowProgress_schemas_1.ctlFlowProgressSchema, default: null },
+    fixProgress: { type: ctlFlowProgress_schemas_1.ctlFlowProgressSchema, default: null },
     source: { type: exports.ctlSourceSchema, default: null },
     openKey: { type: String, default: null },
     signal: { type: issueSignalSchema, default: null },

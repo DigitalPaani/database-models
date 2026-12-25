@@ -354,9 +354,9 @@ import {
   ICtlTask,
   ICtlTaskSignoff,
   ICtlTaskBlock,
-  ICtlFlowRef,
   ICtlTaskSignal,
 } from "./models/ctlTask.model";
+import { ICtlFlowRef, ICtlFlowProgress, ICtlFlowStepRecord } from "./models/ctlFlowProgress.schemas";
 import {
   CtlIssueModel,
   ICtlIssue,
@@ -382,6 +382,7 @@ import {
   CTL_TASK_CRITICALITIES,
   CTL_LIBRARY_SOURCES,
   CTL_ROOT_CAUSE_VIAS,
+  CTL_FLOW_PROGRESS_STATUSES,
   CtlStage,
   CtlOriginType,
   CtlSeverityTag,
@@ -396,6 +397,7 @@ import {
   CtlTaskCriticality,
   CtlLibrarySource,
   CtlRootCauseVia,
+  CtlFlowProgressStatus,
 } from "./constants/ctlWork.constants";
 
 // Assign mongoose to mongooseDatabaseModels
@@ -549,7 +551,10 @@ export type {
   ICtlIssueSignal,
   ICtlRootCause,
   ICtlFlowRef,
+  ICtlFlowProgress,
+  ICtlFlowStepRecord,
   ICtlTaskSignal,
+  CtlFlowProgressStatus,
   CtlStage,
   CtlOriginType,
   CtlSeverityTag,
@@ -711,4 +716,5 @@ export {
   CTL_TASK_CRITICALITIES,
   CTL_LIBRARY_SOURCES,
   CTL_ROOT_CAUSE_VIAS,
+  CTL_FLOW_PROGRESS_STATUSES,
 };

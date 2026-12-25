@@ -1,7 +1,7 @@
 import type { Model, Types } from "mongoose";
-import { CtlBlockReason, CtlLibrarySource, CtlSignoffDecision, CtlStage, CtlTaskCriticality, CtlTaskStatus, CtlTaskType } from "../constants/ctlWork.constants";
+import { CtlBlockReason, CtlSignoffDecision, CtlStage, CtlTaskCriticality, CtlTaskStatus, CtlTaskType } from "../constants/ctlWork.constants";
 import type { ICtlOrigin, ICtlReading, ICtlSource } from "./ctlIssue.model";
-import type { CtlFlowEntityKind } from "./ctlFlow.model";
+import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 /**
  * CTL tasks (collection `ctlTasks`): work an operator does at a plant (asset), following a flow.
  * NOT_COMPLETED → IN_PROGRESS (started) → COMPLETED, or WAITING_FOR_SIGNOFF first when a lead must approve.
@@ -20,14 +20,6 @@ export interface ICtlTaskBlock {
     note: string | null;
     by: Types.ObjectId;
     at: Date;
-}
-/** The library flow a task follows, as it was when the task was raised. */
-export interface ICtlFlowRef {
-    source: CtlLibrarySource;
-    flowId: string;
-    entityKind: CtlFlowEntityKind | null;
-    entityType: string | null;
-    contentHash: string | null;
 }
 /** What started a condition job. */
 export interface ICtlTaskSignal {
@@ -54,7 +46,7 @@ export interface ICtlTask {
     signoff: ICtlTaskSignoff | null;
     blocked: ICtlTaskBlock | null;
     createdBy: Types.ObjectId | null;
-    /** The ctlFlows record this task follows; null for now. */
+    /** A flow record's _id, on older or manual tasks; flowRef names the flow of a raised one. */
     flowId: Types.ObjectId | null;
     /** Null for a task an operator or a flow raised. */
     source: ICtlSource | null;
@@ -65,6 +57,8 @@ export interface ICtlTask {
     scheduledFor: Date | null;
     /** taskFlowId stays equal to flowRef.flowId, so current readers still work. */
     flowRef: ICtlFlowRef | null;
+    /** Where the operator is in the task's flow; the operator UI writes it. */
+    flowProgress: ICtlFlowProgress | null;
     /** The issue whose flow opened this task. */
     issueId: Types.ObjectId | null;
     signal: ICtlTaskSignal | null;

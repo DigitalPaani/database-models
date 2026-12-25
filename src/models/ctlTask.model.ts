@@ -2,14 +2,12 @@ import type { Model, Types } from "mongoose";
 import mongoose, { Schema } from "mongoose";
 import {
   CTL_BLOCK_REASONS,
-  CTL_LIBRARY_SOURCES,
   CTL_SIGNOFF_DECISIONS,
   CTL_STAGES,
   CTL_TASK_CRITICALITIES,
   CTL_TASK_STATUSES,
   CTL_TASK_TYPES,
   CtlBlockReason,
-  CtlLibrarySource,
   CtlSignoffDecision,
   CtlStage,
   CtlTaskCriticality,
@@ -18,8 +16,8 @@ import {
 } from "../constants/ctlWork.constants";
 import { ctlOriginSchema, ctlReadingSchema, ctlSourceSchema } from "./ctlIssue.model";
 import type { ICtlOrigin, ICtlReading, ICtlSource } from "./ctlIssue.model";
-import { CTL_FLOW_ENTITY_KINDS } from "./ctlFlow.model";
-import type { CtlFlowEntityKind } from "./ctlFlow.model";
+import { ctlFlowProgressSchema, ctlFlowRefSchema } from "./ctlFlowProgress.schemas";
+import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 
 /**
  * CTL tasks (collection `ctlTasks`): work an operator does at a plant (asset), following a flow.
@@ -41,15 +39,6 @@ export interface ICtlTaskBlock {
   note: string | null;
   by: Types.ObjectId;
   at: Date;
-}
-
-/** The library flow a task follows, as it was when the task was raised. */
-export interface ICtlFlowRef {
-  source: CtlLibrarySource;
-  flowId: string;
-  entityKind: CtlFlowEntityKind | null;
-  entityType: string | null;
-  contentHash: string | null;
 }
 
 /** What started a condition job. */
@@ -78,7 +67,7 @@ export interface ICtlTask {
   signoff: ICtlTaskSignoff | null;
   blocked: ICtlTaskBlock | null;
   createdBy: Types.ObjectId | null;
-  /** The ctlFlows record this task follows; null for now. */
+  /** A flow record's _id, on older or manual tasks; flowRef names the flow of a raised one. */
   flowId: Types.ObjectId | null;
   /** Null for a task an operator or a flow raised. */
   source: ICtlSource | null;
@@ -89,6 +78,8 @@ export interface ICtlTask {
   scheduledFor: Date | null;
   /** taskFlowId stays equal to flowRef.flowId, so current readers still work. */
   flowRef: ICtlFlowRef | null;
+  /** Where the operator is in the task's flow; the operator UI writes it. */
+  flowProgress: ICtlFlowProgress | null;
   /** The issue whose flow opened this task. */
   issueId: Types.ObjectId | null;
   signal: ICtlTaskSignal | null;
@@ -96,17 +87,6 @@ export interface ICtlTask {
   createdAt: Date;
   updatedAt: Date;
 }
-
-const flowRefSchema = new Schema<ICtlFlowRef>(
-  {
-    source: { type: String, enum: CTL_LIBRARY_SOURCES, required: true },
-    flowId: { type: String, required: true },
-    entityKind: { type: String, enum: [...CTL_FLOW_ENTITY_KINDS, null], default: null },
-    entityType: { type: String, default: null },
-    contentHash: { type: String, default: null },
-  },
-  { _id: false },
-);
 
 const taskSignalSchema = new Schema<ICtlTaskSignal>(
   {
@@ -159,7 +139,8 @@ const ctlTaskSchema = new Schema<ICtlTask>(
     occurrenceKey: { type: String, default: null },
     origin: { type: ctlOriginSchema, default: null },
     scheduledFor: { type: Date, default: null },
-    flowRef: { type: flowRefSchema, default: null },
+    flowRef: { type: ctlFlowRefSchema, default: null },
+    flowProgress: { type: ctlFlowProgressSchema, default: null },
     issueId: { type: Schema.Types.ObjectId, default: null },
     signal: { type: taskSignalSchema, default: null },
     criticality: { type: String, enum: [...CTL_TASK_CRITICALITIES, null], default: null },

@@ -37,14 +37,7 @@ exports.CtlTaskModel = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 const ctlIssue_model_1 = require("./ctlIssue.model");
-const ctlFlow_model_1 = require("./ctlFlow.model");
-const flowRefSchema = new mongoose_1.Schema({
-    source: { type: String, enum: ctlWork_constants_1.CTL_LIBRARY_SOURCES, required: true },
-    flowId: { type: String, required: true },
-    entityKind: { type: String, enum: [...ctlFlow_model_1.CTL_FLOW_ENTITY_KINDS, null], default: null },
-    entityType: { type: String, default: null },
-    contentHash: { type: String, default: null },
-}, { _id: false });
+const ctlFlowProgress_schemas_1 = require("./ctlFlowProgress.schemas");
 const taskSignalSchema = new mongoose_1.Schema({
     firedAt: { type: Date, required: true },
     reading: { type: ctlIssue_model_1.ctlReadingSchema, default: null },
@@ -83,7 +76,8 @@ const ctlTaskSchema = new mongoose_1.Schema({
     occurrenceKey: { type: String, default: null },
     origin: { type: ctlIssue_model_1.ctlOriginSchema, default: null },
     scheduledFor: { type: Date, default: null },
-    flowRef: { type: flowRefSchema, default: null },
+    flowRef: { type: ctlFlowProgress_schemas_1.ctlFlowRefSchema, default: null },
+    flowProgress: { type: ctlFlowProgress_schemas_1.ctlFlowProgressSchema, default: null },
     issueId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     signal: { type: taskSignalSchema, default: null },
     criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES, null], default: null },

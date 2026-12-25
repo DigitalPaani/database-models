@@ -4,7 +4,7 @@
  * Same values as node-backend's operator-ui module.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CTL_ROOT_CAUSE_VIAS = exports.CTL_LIBRARY_SOURCES = exports.CTL_TASK_CRITICALITIES = exports.CTL_SOURCE_ITEM_KINDS = exports.CTL_SOURCE_KINDS = exports.CTL_BLOCK_REASONS = exports.CTL_SIGNOFF_DECISIONS = exports.CTL_TASK_STATUSES = exports.CTL_TASK_TYPE_FROM_LIBRARY = exports.CTL_TASK_TYPES = exports.CTL_ISSUE_CREATED_USING = exports.CTL_ISSUE_STATUSES = exports.CTL_SEVERITY_TAGS = exports.CTL_ORIGIN_TYPES = exports.CTL_STAGES = void 0;
+exports.CTL_FLOW_PROGRESS_STATUSES = exports.CTL_ROOT_CAUSE_VIAS = exports.CTL_LIBRARY_SOURCES = exports.CTL_TASK_CRITICALITIES = exports.CTL_SOURCE_ITEM_KINDS = exports.CTL_SOURCE_KINDS = exports.CTL_BLOCK_REASONS = exports.CTL_SIGNOFF_DECISIONS = exports.CTL_TASK_STATUSES = exports.CTL_TASK_TYPE_FROM_LIBRARY = exports.CTL_TASK_TYPES = exports.CTL_ISSUE_CREATED_USING = exports.CTL_ISSUE_STATUSES = exports.CTL_SEVERITY_TAGS = exports.CTL_ORIGIN_TYPES = exports.CTL_STAGES = void 0;
 /** Plant stage the work sits in. */
 exports.CTL_STAGES = [
     "PRELIMINARY",
@@ -78,7 +78,9 @@ exports.CTL_SOURCE_KINDS = ["PLANT_CONFIG"];
 exports.CTL_SOURCE_ITEM_KINDS = ["ALERT", "ADDED_ALERT", "ADDED_TASK", "SCHEDULE"];
 /** How much a task's lateness matters; the same three as CTL's own criticalities. */
 exports.CTL_TASK_CRITICALITIES = ["CRITICAL", "ESSENTIAL", "STANDARD"];
-/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlows source CUSTOM). */
+/** Where a flow or a cause is defined: the ontology's library, or added at DigitalPaani (ctlFlowsLibrary, ctlRootCauseLibrary). */
 exports.CTL_LIBRARY_SOURCES = ["ONTOLOGY", "CUSTOM"];
 /** How a root cause was found: an answer in the issue's flow named it, or a person picked it. */
 exports.CTL_ROOT_CAUSE_VIAS = ["ANSWER", "MANUAL"];
+/** A walk through a flow: its steps are still being answered, or its last one has been. */
+exports.CTL_FLOW_PROGRESS_STATUSES = ["IN_PROGRESS", "DONE"];

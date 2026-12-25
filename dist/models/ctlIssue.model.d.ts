@@ -2,6 +2,7 @@ import type { Model, Types } from "mongoose";
 import mongoose from "mongoose";
 import { CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
 import { ReadingTrend } from "../constants/closeTheLoop.constants";
+import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 /**
  * CTL issues (collection `ctlIssues`): a problem at a plant (asset), raised by the system (AUTOMATIC)
  * or through an operator's report (MANUAL, with reportId). NOT_STARTED → STARTED → COMPLETED.
@@ -50,13 +51,13 @@ export interface ICtlRootCause {
     source: CtlLibrarySource;
     name: string | null;
     via: CtlRootCauseVia;
-    /** The ctlFlows record whose answer named it (via ANSWER). */
-    flowId: Types.ObjectId | null;
+    /** The flow whose answer named it (via ANSWER). */
+    flowRef: ICtlFlowRef | null;
     taskId: string | null;
     foundBy: Types.ObjectId;
     foundAt: Date;
     /** The cause's fix flow when it was found: work already started keeps it when the library changes later. */
-    fixFlowId: Types.ObjectId | null;
+    fixFlowRef: ICtlFlowRef | null;
 }
 export interface ICtlIssue {
     _id: Types.ObjectId;
@@ -74,8 +75,14 @@ export interface ICtlIssue {
     startedAt: Date | null;
     completedBy: Types.ObjectId | null;
     completedAt: Date | null;
-    /** The ctlFlows record this issue follows; null for now. */
+    /** A flow record's _id, on older or manual issues; flowRef names the flow of a raised one. */
     flowId: Types.ObjectId | null;
+    /** The library flow this issue follows, copied from its alert when it was raised; null when the alert has none. */
+    flowRef: ICtlFlowRef | null;
+    /** Where the operator is in the issue's flow; the operator UI writes it. */
+    flowProgress: ICtlFlowProgress | null;
+    /** Where the operator is in the root cause's fix flow (rootCause.fixFlowRef). */
+    fixProgress: ICtlFlowProgress | null;
     /** Null for an issue an operator raised. */
     source: ICtlSource | null;
     /** plantConfig:<plantId>:<uid> while the issue is open, so an alert holds one; null once it is completed. */

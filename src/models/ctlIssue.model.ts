@@ -21,6 +21,8 @@ import {
   CtlStage,
 } from "../constants/ctlWork.constants";
 import { READING_TRENDS, ReadingTrend } from "../constants/closeTheLoop.constants";
+import { ctlFlowProgressSchema, ctlFlowRefSchema } from "./ctlFlowProgress.schemas";
+import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 
 /**
  * CTL issues (collection `ctlIssues`): a problem at a plant (asset), raised by the system (AUTOMATIC)
@@ -75,13 +77,13 @@ export interface ICtlRootCause {
   source: CtlLibrarySource;
   name: string | null;
   via: CtlRootCauseVia;
-  /** The ctlFlows record whose answer named it (via ANSWER). */
-  flowId: Types.ObjectId | null;
+  /** The flow whose answer named it (via ANSWER). */
+  flowRef: ICtlFlowRef | null;
   taskId: string | null;
   foundBy: Types.ObjectId;
   foundAt: Date;
   /** The cause's fix flow when it was found: work already started keeps it when the library changes later. */
-  fixFlowId: Types.ObjectId | null;
+  fixFlowRef: ICtlFlowRef | null;
 }
 
 export interface ICtlIssue {
@@ -100,8 +102,14 @@ export interface ICtlIssue {
   startedAt: Date | null;
   completedBy: Types.ObjectId | null;
   completedAt: Date | null;
-  /** The ctlFlows record this issue follows; null for now. */
+  /** A flow record's _id, on older or manual issues; flowRef names the flow of a raised one. */
   flowId: Types.ObjectId | null;
+  /** The library flow this issue follows, copied from its alert when it was raised; null when the alert has none. */
+  flowRef: ICtlFlowRef | null;
+  /** Where the operator is in the issue's flow; the operator UI writes it. */
+  flowProgress: ICtlFlowProgress | null;
+  /** Where the operator is in the root cause's fix flow (rootCause.fixFlowRef). */
+  fixProgress: ICtlFlowProgress | null;
   /** Null for an issue an operator raised. */
   source: ICtlSource | null;
   /** plantConfig:<plantId>:<uid> while the issue is open, so an alert holds one; null once it is completed. */
@@ -170,11 +178,11 @@ const rootCauseSchema = new Schema<ICtlRootCause>(
     source: { type: String, enum: CTL_LIBRARY_SOURCES, required: true },
     name: { type: String, default: null },
     via: { type: String, enum: CTL_ROOT_CAUSE_VIAS, required: true },
-    flowId: { type: Schema.Types.ObjectId, default: null },
+    flowRef: { type: ctlFlowRefSchema, default: null },
     taskId: { type: String, default: null },
     foundBy: { type: Schema.Types.ObjectId, required: true },
     foundAt: { type: Date, required: true },
-    fixFlowId: { type: Schema.Types.ObjectId, default: null },
+    fixFlowRef: { type: ctlFlowRefSchema, default: null },
   },
   { _id: false },
 );
@@ -195,6 +203,9 @@ const ctlIssueSchema = new Schema<ICtlIssue>(
     completedBy: { type: Schema.Types.ObjectId, default: null },
     completedAt: { type: Date, default: null },
     flowId: { type: Schema.Types.ObjectId, default: null },
+    flowRef: { type: ctlFlowRefSchema, default: null },
+    flowProgress: { type: ctlFlowProgressSchema, default: null },
+    fixProgress: { type: ctlFlowProgressSchema, default: null },
     source: { type: ctlSourceSchema, default: null },
     openKey: { type: String, default: null },
     signal: { type: issueSignalSchema, default: null },
