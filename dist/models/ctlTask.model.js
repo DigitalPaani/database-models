@@ -54,6 +54,19 @@ const blockedSchema = new mongoose_1.Schema({
     by: { type: mongoose_1.Schema.Types.ObjectId, required: true },
     at: { type: Date, required: true },
 }, { _id: false });
+const intervalSchema = new mongoose_1.Schema({
+    numericValue: { type: Number, required: true },
+    unit: { type: String, required: true },
+}, { _id: false });
+const recurrenceSchema = new mongoose_1.Schema({
+    basis: { type: String, required: true },
+    interval: { type: intervalSchema, default: null },
+    runHourInterval: { type: intervalSchema, default: null },
+}, { _id: false });
+const workSchema = new mongoose_1.Schema({
+    statutory: { type: Boolean, default: false },
+    performedBy: { type: String, default: null },
+}, { _id: false });
 const ctlTaskSchema = new mongoose_1.Schema({
     assetId: { type: mongoose_1.Schema.Types.ObjectId, required: true },
     name: { type: String, required: true, trim: true },
@@ -81,6 +94,8 @@ const ctlTaskSchema = new mongoose_1.Schema({
     issueId: { type: mongoose_1.Schema.Types.ObjectId, default: null },
     signal: { type: taskSignalSchema, default: null },
     criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES, null], default: null },
+    recurrence: { type: recurrenceSchema, default: null },
+    work: { type: workSchema, default: null },
 }, { timestamps: true });
 ctlTaskSchema.index({ assetId: 1, status: 1, deadline: 1 });
 ctlTaskSchema.index({ assetId: 1, status: 1, completedAt: -1 });

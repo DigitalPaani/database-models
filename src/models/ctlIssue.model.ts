@@ -1,6 +1,8 @@
 import type { Model, Types } from "mongoose";
 import mongoose, { Schema } from "mongoose";
 import {
+  CTL_FALSE_ALARM_REASONS,
+  CTL_ISSUE_CLOSE_CODES,
   CTL_ISSUE_CREATED_USING,
   CTL_ISSUE_STATUSES,
   CTL_LIBRARY_SOURCES,
@@ -10,6 +12,8 @@ import {
   CTL_SOURCE_ITEM_KINDS,
   CTL_SOURCE_KINDS,
   CTL_STAGES,
+  CtlFalseAlarmReason,
+  CtlIssueCloseCode,
   CtlIssueCreatedUsing,
   CtlIssueStatus,
   CtlLibrarySource,
@@ -86,6 +90,14 @@ export interface ICtlRootCause {
   fixFlowRef: ICtlFlowRef | null;
 }
 
+/** How the issue ended. completedBy and completedAt say who closed it and when. */
+export interface ICtlIssueCloseOutcome {
+  code: CtlIssueCloseCode;
+  /** Why it was a false alarm; null for a fix. */
+  reasonCode: CtlFalseAlarmReason | null;
+  note: string | null;
+}
+
 export interface ICtlIssue {
   _id: Types.ObjectId;
   assetId: Types.ObjectId;
@@ -122,6 +134,8 @@ export interface ICtlIssue {
   symptomId: string | null;
   /** Null while the issue is still being diagnosed. */
   rootCause: ICtlRootCause | null;
+  /** The operator UI writes it as it completes the issue; null while open, and on one completed before it was kept. */
+  closeOutcome: ICtlIssueCloseOutcome | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -187,6 +201,15 @@ const rootCauseSchema = new Schema<ICtlRootCause>(
   { _id: false },
 );
 
+const closeOutcomeSchema = new Schema<ICtlIssueCloseOutcome>(
+  {
+    code: { type: String, enum: CTL_ISSUE_CLOSE_CODES, required: true },
+    reasonCode: { type: String, enum: [...CTL_FALSE_ALARM_REASONS, null], default: null },
+    note: { type: String, default: null },
+  },
+  { _id: false },
+);
+
 const ctlIssueSchema = new Schema<ICtlIssue>(
   {
     assetId: { type: Schema.Types.ObjectId, required: true },
@@ -213,6 +236,7 @@ const ctlIssueSchema = new Schema<ICtlIssue>(
     description: { type: String, default: null },
     symptomId: { type: String, default: null },
     rootCause: { type: rootCauseSchema, default: null },
+    closeOutcome: { type: closeOutcomeSchema, default: null },
   },
   { timestamps: true },
 );

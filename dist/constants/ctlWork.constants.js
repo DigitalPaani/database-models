@@ -4,7 +4,7 @@
  * Same values as node-backend's operator-ui module.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CTL_FLOW_PROGRESS_STATUSES = exports.CTL_ROOT_CAUSE_VIAS = exports.CTL_LIBRARY_SOURCES = exports.CTL_TASK_CRITICALITIES = exports.CTL_SOURCE_ITEM_KINDS = exports.CTL_SOURCE_KINDS = exports.CTL_BLOCK_REASONS = exports.CTL_SIGNOFF_DECISIONS = exports.CTL_TASK_STATUSES = exports.CTL_TASK_TYPE_FROM_LIBRARY = exports.CTL_TASK_TYPES = exports.CTL_ISSUE_CREATED_USING = exports.CTL_ISSUE_STATUSES = exports.CTL_SEVERITY_TAGS = exports.CTL_ORIGIN_TYPES = exports.CTL_STAGES = void 0;
+exports.CTL_FLOW_PROGRESS_STATUSES = exports.CTL_ROOT_CAUSE_VIAS = exports.CTL_LIBRARY_SOURCES = exports.CTL_TASK_CRITICALITIES = exports.CTL_SOURCE_ITEM_KINDS = exports.CTL_SOURCE_KINDS = exports.CTL_FALSE_ALARM_REASONS = exports.CTL_ISSUE_CLOSE_CODES = exports.CTL_BLOCK_REASONS = exports.CTL_SIGNOFF_DECISIONS = exports.CTL_TASK_STATUSES = exports.CTL_TASK_TYPE_FROM_LIBRARY = exports.CTL_TASK_TYPES = exports.CTL_ISSUE_CREATED_USING = exports.CTL_ISSUE_STATUSES = exports.CTL_SEVERITY_TAGS = exports.CTL_ORIGIN_TYPES = exports.CTL_STAGES = void 0;
 /** Plant stage the work sits in. */
 exports.CTL_STAGES = [
     "PRELIMINARY",
@@ -72,6 +72,10 @@ exports.CTL_BLOCK_REASONS = [
     "WAITING_FOR_ANOTHER_TEAM",
     "OTHER",
 ];
+/** How an issue ended: its cause was fixed, or there was no real problem. */
+exports.CTL_ISSUE_CLOSE_CODES = ["FIXED", "FALSE_ALARM"];
+/** Why an issue was a false alarm. */
+exports.CTL_FALSE_ALARM_REASONS = ["SENSOR_WRONG", "PLANNED_WORK", "ALREADY_FIXED"];
 /** What raised a work record. PLANT_CONFIG: a trigger plant configuration wrote at go live. */
 exports.CTL_SOURCE_KINDS = ["PLANT_CONFIG"];
 /** The plant-config item behind the record: an imported alert or schedule, or one added at the plant. */

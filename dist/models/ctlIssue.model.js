@@ -79,6 +79,11 @@ const rootCauseSchema = new mongoose_1.Schema({
     foundAt: { type: Date, required: true },
     fixFlowRef: { type: ctlFlowProgress_schemas_1.ctlFlowRefSchema, default: null },
 }, { _id: false });
+const closeOutcomeSchema = new mongoose_1.Schema({
+    code: { type: String, enum: ctlWork_constants_1.CTL_ISSUE_CLOSE_CODES, required: true },
+    reasonCode: { type: String, enum: [...ctlWork_constants_1.CTL_FALSE_ALARM_REASONS, null], default: null },
+    note: { type: String, default: null },
+}, { _id: false });
 const ctlIssueSchema = new mongoose_1.Schema({
     assetId: { type: mongoose_1.Schema.Types.ObjectId, required: true },
     name: { type: String, required: true, trim: true },
@@ -104,6 +109,7 @@ const ctlIssueSchema = new mongoose_1.Schema({
     description: { type: String, default: null },
     symptomId: { type: String, default: null },
     rootCause: { type: rootCauseSchema, default: null },
+    closeOutcome: { type: closeOutcomeSchema, default: null },
 }, { timestamps: true });
 ctlIssueSchema.index({ assetId: 1, status: 1, createdAt: -1 });
 ctlIssueSchema.index({ assetId: 1, status: 1, completedAt: -1 });

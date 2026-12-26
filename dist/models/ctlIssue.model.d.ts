@@ -1,6 +1,6 @@
 import type { Model, Types } from "mongoose";
 import mongoose from "mongoose";
-import { CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
+import { CtlFalseAlarmReason, CtlIssueCloseCode, CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
 import { ReadingTrend } from "../constants/closeTheLoop.constants";
 import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 /**
@@ -59,6 +59,13 @@ export interface ICtlRootCause {
     /** The cause's fix flow when it was found: work already started keeps it when the library changes later. */
     fixFlowRef: ICtlFlowRef | null;
 }
+/** How the issue ended. completedBy and completedAt say who closed it and when. */
+export interface ICtlIssueCloseOutcome {
+    code: CtlIssueCloseCode;
+    /** Why it was a false alarm; null for a fix. */
+    reasonCode: CtlFalseAlarmReason | null;
+    note: string | null;
+}
 export interface ICtlIssue {
     _id: Types.ObjectId;
     assetId: Types.ObjectId;
@@ -95,6 +102,8 @@ export interface ICtlIssue {
     symptomId: string | null;
     /** Null while the issue is still being diagnosed. */
     rootCause: ICtlRootCause | null;
+    /** The operator UI writes it as it completes the issue; null while open, and on one completed before it was kept. */
+    closeOutcome: ICtlIssueCloseOutcome | null;
     createdAt: Date;
     updatedAt: Date;
 }

@@ -26,6 +26,23 @@ export interface ICtlTaskSignal {
     firedAt: Date;
     reading: ICtlReading | null;
 }
+/** A count and its unit, as the schedule gives it: 14 DAY, 500 HR. */
+export interface ICtlTaskInterval {
+    numericValue: number;
+    unit: string;
+}
+/** How often the schedule behind the task repeats. basis says which interval counts: the calendar, run hours or both. */
+export interface ICtlTaskRecurrence {
+    basis: string;
+    interval: ICtlTaskInterval | null;
+    runHourInterval: ICtlTaskInterval | null;
+}
+/** What the schedule says of the job. Whether it needs sign-off is approvalRequired. */
+export interface ICtlTaskWork {
+    statutory: boolean;
+    /** Free text, as the library words it. */
+    performedBy: string | null;
+}
 export interface ICtlTask {
     _id: Types.ObjectId;
     assetId: Types.ObjectId;
@@ -63,6 +80,9 @@ export interface ICtlTask {
     issueId: Types.ObjectId | null;
     signal: ICtlTaskSignal | null;
     criticality: CtlTaskCriticality | null;
+    /** Both copied from the schedule when the task was raised; null for a task no schedule raised. */
+    recurrence: ICtlTaskRecurrence | null;
+    work: ICtlTaskWork | null;
     createdAt: Date;
     updatedAt: Date;
 }

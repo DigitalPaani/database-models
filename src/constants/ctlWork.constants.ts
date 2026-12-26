@@ -89,6 +89,14 @@ export const CTL_BLOCK_REASONS = [
 ] as const;
 export type CtlBlockReason = (typeof CTL_BLOCK_REASONS)[number];
 
+/** How an issue ended: its cause was fixed, or there was no real problem. */
+export const CTL_ISSUE_CLOSE_CODES = ["FIXED", "FALSE_ALARM"] as const;
+export type CtlIssueCloseCode = (typeof CTL_ISSUE_CLOSE_CODES)[number];
+
+/** Why an issue was a false alarm. */
+export const CTL_FALSE_ALARM_REASONS = ["SENSOR_WRONG", "PLANNED_WORK", "ALREADY_FIXED"] as const;
+export type CtlFalseAlarmReason = (typeof CTL_FALSE_ALARM_REASONS)[number];
+
 /** What raised a work record. PLANT_CONFIG: a trigger plant configuration wrote at go live. */
 export const CTL_SOURCE_KINDS = ["PLANT_CONFIG"] as const;
 export type CtlSourceKind = (typeof CTL_SOURCE_KINDS)[number];

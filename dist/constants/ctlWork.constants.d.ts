@@ -30,6 +30,12 @@ export type CtlSignoffDecision = (typeof CTL_SIGNOFF_DECISIONS)[number];
 /** Why someone cannot go on with a task. OTHER says nothing on its own, so it needs a note. */
 export declare const CTL_BLOCK_REASONS: readonly ["SPARE_PART_NOT_AVAILABLE", "CANNOT_ISOLATE_EQUIPMENT", "NOT_SAFE_TO_WORK", "WAITING_FOR_ANOTHER_TEAM", "OTHER"];
 export type CtlBlockReason = (typeof CTL_BLOCK_REASONS)[number];
+/** How an issue ended: its cause was fixed, or there was no real problem. */
+export declare const CTL_ISSUE_CLOSE_CODES: readonly ["FIXED", "FALSE_ALARM"];
+export type CtlIssueCloseCode = (typeof CTL_ISSUE_CLOSE_CODES)[number];
+/** Why an issue was a false alarm. */
+export declare const CTL_FALSE_ALARM_REASONS: readonly ["SENSOR_WRONG", "PLANNED_WORK", "ALREADY_FIXED"];
+export type CtlFalseAlarmReason = (typeof CTL_FALSE_ALARM_REASONS)[number];
 /** What raised a work record. PLANT_CONFIG: a trigger plant configuration wrote at go live. */
 export declare const CTL_SOURCE_KINDS: readonly ["PLANT_CONFIG"];
 export type CtlSourceKind = (typeof CTL_SOURCE_KINDS)[number];

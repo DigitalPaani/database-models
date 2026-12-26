@@ -47,6 +47,26 @@ export interface ICtlTaskSignal {
   reading: ICtlReading | null;
 }
 
+/** A count and its unit, as the schedule gives it: 14 DAY, 500 HR. */
+export interface ICtlTaskInterval {
+  numericValue: number;
+  unit: string;
+}
+
+/** How often the schedule behind the task repeats. basis says which interval counts: the calendar, run hours or both. */
+export interface ICtlTaskRecurrence {
+  basis: string;
+  interval: ICtlTaskInterval | null;
+  runHourInterval: ICtlTaskInterval | null;
+}
+
+/** What the schedule says of the job. Whether it needs sign-off is approvalRequired. */
+export interface ICtlTaskWork {
+  statutory: boolean;
+  /** Free text, as the library words it. */
+  performedBy: string | null;
+}
+
 export interface ICtlTask {
   _id: Types.ObjectId;
   assetId: Types.ObjectId;
@@ -84,6 +104,9 @@ export interface ICtlTask {
   issueId: Types.ObjectId | null;
   signal: ICtlTaskSignal | null;
   criticality: CtlTaskCriticality | null;
+  /** Both copied from the schedule when the task was raised; null for a task no schedule raised. */
+  recurrence: ICtlTaskRecurrence | null;
+  work: ICtlTaskWork | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -116,6 +139,31 @@ const blockedSchema = new Schema<ICtlTaskBlock>(
   { _id: false },
 );
 
+const intervalSchema = new Schema<ICtlTaskInterval>(
+  {
+    numericValue: { type: Number, required: true },
+    unit: { type: String, required: true },
+  },
+  { _id: false },
+);
+
+const recurrenceSchema = new Schema<ICtlTaskRecurrence>(
+  {
+    basis: { type: String, required: true },
+    interval: { type: intervalSchema, default: null },
+    runHourInterval: { type: intervalSchema, default: null },
+  },
+  { _id: false },
+);
+
+const workSchema = new Schema<ICtlTaskWork>(
+  {
+    statutory: { type: Boolean, default: false },
+    performedBy: { type: String, default: null },
+  },
+  { _id: false },
+);
+
 const ctlTaskSchema = new Schema<ICtlTask>(
   {
     assetId: { type: Schema.Types.ObjectId, required: true },
@@ -144,6 +192,8 @@ const ctlTaskSchema = new Schema<ICtlTask>(
     issueId: { type: Schema.Types.ObjectId, default: null },
     signal: { type: taskSignalSchema, default: null },
     criticality: { type: String, enum: [...CTL_TASK_CRITICALITIES, null], default: null },
+    recurrence: { type: recurrenceSchema, default: null },
+    work: { type: workSchema, default: null },
   },
   { timestamps: true },
 );
