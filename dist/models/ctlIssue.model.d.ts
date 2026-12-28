@@ -10,9 +10,18 @@ import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 /** Where the issue sits: PLANT carries no id, every other type does. */
 export interface ICtlOrigin {
     type: CtlOriginType;
+    /**
+     * A unit process's or a machine's LayoutEquipments _id, or a sensor's _id: populate "origin.id" for the rest of its
+     * details. A unit process group or a group of panels has no LayoutEquipments record, so its id populates to null.
+     */
     id: Types.ObjectId | null;
     /** The node's library code (a process type or an equipment class): with a symptom, it picks the flow that applies. */
     entityType: string | null;
+    /** Its name (a sensor's tag) when the work was raised; missing on a record made before names were kept. */
+    name?: string | null;
+    /** The unit process it was in when the work was raised; a unit process is in itself. */
+    processId?: Types.ObjectId | null;
+    processName?: string | null;
 }
 /** What raised a record, when the system did: the plant-config item and the trigger behind it. */
 export interface ICtlSource {

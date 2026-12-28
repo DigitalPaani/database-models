@@ -36,12 +36,15 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CtlEquipmentLibraryModel = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const ctlLibrary_constants_1 = require("../constants/ctlLibrary.constants");
+const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 const ctlLibraryEntry_schemas_1 = require("./ctlLibraryEntry.schemas");
 const ctlEquipmentLibrarySchema = new mongoose_1.Schema({
     drawingCode: { type: String, required: true, match: ctlLibrary_constants_1.CTL_DRAWING_CODE_PATTERN },
     nodeClass: { type: String, required: true, trim: true },
     name: { type: String, required: true, trim: true, maxlength: 200 },
     description: { type: String, default: null },
+    // null is listed because a mongoose enum refuses any value it does not list, null included.
+    criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES, null], default: null },
     ...ctlLibraryEntry_schemas_1.templateFields,
     ...ctlLibraryEntry_schemas_1.lifecycleFields,
 }, 

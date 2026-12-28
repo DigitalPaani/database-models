@@ -38,10 +38,15 @@ const mongoose_1 = __importStar(require("mongoose"));
 const ctlWork_constants_1 = require("../constants/ctlWork.constants");
 const closeTheLoop_constants_1 = require("../constants/closeTheLoop.constants");
 const ctlFlowProgress_schemas_1 = require("./ctlFlowProgress.schemas");
+/** The model an origin's id is in. Mongoose calls it with the origin, not with the issue or task that has it. */
+const originModelOf = (origin) => origin?.type === "SENSOR" ? "sensors" : "LayoutEquipments";
 exports.ctlOriginSchema = new mongoose_1.Schema({
     type: { type: String, enum: ctlWork_constants_1.CTL_ORIGIN_TYPES, required: true },
-    id: { type: mongoose_1.Schema.Types.ObjectId, default: null },
+    id: { type: mongoose_1.Schema.Types.ObjectId, ref: originModelOf, default: null },
     entityType: { type: String, default: null },
+    name: { type: String, default: null },
+    processId: { type: mongoose_1.Schema.Types.ObjectId, ref: "LayoutEquipments", default: null },
+    processName: { type: String, default: null },
 }, { _id: false });
 exports.ctlSourceSchema = new mongoose_1.Schema({
     kind: { type: String, enum: ctlWork_constants_1.CTL_SOURCE_KINDS, required: true },

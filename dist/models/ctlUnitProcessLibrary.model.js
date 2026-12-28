@@ -42,6 +42,8 @@ const ctlUnitProcessLibrarySchema = new mongoose_1.Schema({
     processType: { type: String, required: true, match: ctlLibrary_constants_1.CTL_PROCESS_TYPE_PATTERN },
     name: { type: String, required: true, trim: true, maxlength: 200 },
     description: { type: String, default: null },
+    // null is listed because a mongoose enum refuses any value it does not list, null included.
+    criticality: { type: String, enum: [...ctlWork_constants_1.CTL_TASK_CRITICALITIES, null], default: null },
     stage: { type: String, enum: [...ctlWork_constants_1.CTL_STAGES], required: true },
     drawingCodes: { type: [String], default: [] },
     ...ctlLibraryEntry_schemas_1.templateFields,

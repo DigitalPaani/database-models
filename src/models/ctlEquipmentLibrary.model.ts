@@ -1,6 +1,8 @@
 import type { Model, Types } from "mongoose";
 import mongoose, { Schema } from "mongoose";
 import { CTL_DRAWING_CODE_PATTERN } from "../constants/ctlLibrary.constants";
+import { CTL_TASK_CRITICALITIES } from "../constants/ctlWork.constants";
+import type { CtlTaskCriticality } from "../constants/ctlWork.constants";
 import { lifecycleFields, repeatedTemplateIds, templateFields } from "./ctlLibraryEntry.schemas";
 import type { EntryLifecycle, EntryTemplates } from "./ctlLibraryEntry.schemas";
 
@@ -17,6 +19,8 @@ export interface CtlEquipmentLibraryDoc extends EntryLifecycle, EntryTemplates {
   nodeClass: string;
   name: string;
   description: string | null;
+  /** How much a plant relies on it, for a task that says nothing itself; null when nobody said. */
+  criticality: CtlTaskCriticality | null;
 }
 
 const ctlEquipmentLibrarySchema = new Schema<CtlEquipmentLibraryDoc>(
@@ -25,6 +29,8 @@ const ctlEquipmentLibrarySchema = new Schema<CtlEquipmentLibraryDoc>(
     nodeClass: { type: String, required: true, trim: true },
     name: { type: String, required: true, trim: true, maxlength: 200 },
     description: { type: String, default: null },
+    // null is listed because a mongoose enum refuses any value it does not list, null included.
+    criticality: { type: String, enum: [...CTL_TASK_CRITICALITIES, null], default: null },
     ...templateFields,
     ...lifecycleFields,
   },
