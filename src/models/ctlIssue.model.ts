@@ -1,6 +1,7 @@
 import type { Model, Types } from "mongoose";
 import mongoose, { Schema } from "mongoose";
 import {
+  CTL_BLOCK_REASONS,
   CTL_FALSE_ALARM_REASONS,
   CTL_ISSUE_CLOSE_CODES,
   CTL_ISSUE_CREATED_USING,
@@ -12,6 +13,7 @@ import {
   CTL_SOURCE_ITEM_KINDS,
   CTL_SOURCE_KINDS,
   CTL_STAGES,
+  CtlBlockReason,
   CtlFalseAlarmReason,
   CtlIssueCloseCode,
   CtlIssueCreatedUsing,
@@ -107,6 +109,14 @@ export interface ICtlIssueCloseOutcome {
   note: string | null;
 }
 
+/** Why nobody can go on with the issue now, as on a task (ICtlTaskBlock). */
+export interface ICtlIssueBlock {
+  reason: CtlBlockReason;
+  note: string | null;
+  by: Types.ObjectId;
+  at: Date;
+}
+
 export interface ICtlIssue {
   _id: Types.ObjectId;
   assetId: Types.ObjectId;
@@ -145,6 +155,8 @@ export interface ICtlIssue {
   rootCause: ICtlRootCause | null;
   /** The operator UI writes it as it completes the issue; null while open, and on one completed before it was kept. */
   closeOutcome: ICtlIssueCloseOutcome | null;
+  /** Set while someone cannot go on with the issue; null otherwise. The operator UI writes it. */
+  blocked: ICtlIssueBlock | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -226,6 +238,16 @@ const closeOutcomeSchema = new Schema<ICtlIssueCloseOutcome>(
   { _id: false },
 );
 
+const issueBlockSchema = new Schema<ICtlIssueBlock>(
+  {
+    reason: { type: String, enum: CTL_BLOCK_REASONS, required: true },
+    note: { type: String, default: null },
+    by: { type: Schema.Types.ObjectId, required: true },
+    at: { type: Date, required: true },
+  },
+  { _id: false },
+);
+
 const ctlIssueSchema = new Schema<ICtlIssue>(
   {
     assetId: { type: Schema.Types.ObjectId, required: true },
@@ -253,6 +275,7 @@ const ctlIssueSchema = new Schema<ICtlIssue>(
     symptomId: { type: String, default: null },
     rootCause: { type: rootCauseSchema, default: null },
     closeOutcome: { type: closeOutcomeSchema, default: null },
+    blocked: { type: issueBlockSchema, default: null },
   },
   { timestamps: true },
 );

@@ -368,6 +368,7 @@ import {
   ICtlReading,
   ICtlIssueSignal,
   ICtlRootCause,
+  ICtlIssueBlock,
   ICtlIssueCloseOutcome,
 } from "./models/ctlIssue.model";
 import {
@@ -558,6 +559,7 @@ export type {
   ICtlReading,
   ICtlIssueSignal,
   ICtlRootCause,
+  ICtlIssueBlock,
   ICtlIssueCloseOutcome,
   ICtlFlowRef,
   ICtlFlowProgress,

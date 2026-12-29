@@ -89,6 +89,12 @@ const closeOutcomeSchema = new mongoose_1.Schema({
     reasonCode: { type: String, enum: [...ctlWork_constants_1.CTL_FALSE_ALARM_REASONS, null], default: null },
     note: { type: String, default: null },
 }, { _id: false });
+const issueBlockSchema = new mongoose_1.Schema({
+    reason: { type: String, enum: ctlWork_constants_1.CTL_BLOCK_REASONS, required: true },
+    note: { type: String, default: null },
+    by: { type: mongoose_1.Schema.Types.ObjectId, required: true },
+    at: { type: Date, required: true },
+}, { _id: false });
 const ctlIssueSchema = new mongoose_1.Schema({
     assetId: { type: mongoose_1.Schema.Types.ObjectId, required: true },
     name: { type: String, required: true, trim: true },
@@ -115,6 +121,7 @@ const ctlIssueSchema = new mongoose_1.Schema({
     symptomId: { type: String, default: null },
     rootCause: { type: rootCauseSchema, default: null },
     closeOutcome: { type: closeOutcomeSchema, default: null },
+    blocked: { type: issueBlockSchema, default: null },
 }, { timestamps: true });
 ctlIssueSchema.index({ assetId: 1, status: 1, createdAt: -1 });
 ctlIssueSchema.index({ assetId: 1, status: 1, completedAt: -1 });

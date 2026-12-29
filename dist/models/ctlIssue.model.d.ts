@@ -1,6 +1,6 @@
 import type { Model, Types } from "mongoose";
 import mongoose from "mongoose";
-import { CtlFalseAlarmReason, CtlIssueCloseCode, CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
+import { CtlBlockReason, CtlFalseAlarmReason, CtlIssueCloseCode, CtlIssueCreatedUsing, CtlIssueStatus, CtlLibrarySource, CtlOriginType, CtlRootCauseVia, CtlSeverityTag, CtlSourceItemKind, CtlSourceKind, CtlStage } from "../constants/ctlWork.constants";
 import { ReadingTrend } from "../constants/closeTheLoop.constants";
 import type { ICtlFlowProgress, ICtlFlowRef } from "./ctlFlowProgress.schemas";
 /**
@@ -75,6 +75,13 @@ export interface ICtlIssueCloseOutcome {
     reasonCode: CtlFalseAlarmReason | null;
     note: string | null;
 }
+/** Why nobody can go on with the issue now, as on a task (ICtlTaskBlock). */
+export interface ICtlIssueBlock {
+    reason: CtlBlockReason;
+    note: string | null;
+    by: Types.ObjectId;
+    at: Date;
+}
 export interface ICtlIssue {
     _id: Types.ObjectId;
     assetId: Types.ObjectId;
@@ -113,6 +120,8 @@ export interface ICtlIssue {
     rootCause: ICtlRootCause | null;
     /** The operator UI writes it as it completes the issue; null while open, and on one completed before it was kept. */
     closeOutcome: ICtlIssueCloseOutcome | null;
+    /** Set while someone cannot go on with the issue; null otherwise. The operator UI writes it. */
+    blocked: ICtlIssueBlock | null;
     createdAt: Date;
     updatedAt: Date;
 }
