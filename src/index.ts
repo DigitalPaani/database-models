@@ -349,6 +349,8 @@ import { CtlEquipmentLibraryModel, CtlEquipmentLibraryDoc } from "./models/ctlEq
 import { CtlUnitProcessLibraryModel, CtlUnitProcessLibraryDoc } from "./models/ctlUnitProcessLibrary.model";
 import { CtlFlowsLibraryModel, CtlFlowsLibraryDoc } from "./models/ctlFlowsLibrary.model";
 import { CtlRootCauseLibraryModel, CtlRootCauseLibraryDoc } from "./models/ctlRootCauseLibrary.model";
+import { PlantConfigGlanceModel, PlantConfigGlanceDoc } from "./models/plantConfigGlance.model";
+import { GLANCE_ROLES, GLANCE_MAX_ITEMS, GlanceRole } from "./constants/plantConfigGlance.constants";
 import {
   CtlTaskModel,
   ICtlTask,
@@ -550,6 +552,8 @@ export type {
   CtlUnitProcessLibraryDoc,
   CtlFlowsLibraryDoc,
   CtlRootCauseLibraryDoc,
+  PlantConfigGlanceDoc,
+  GlanceRole,
   ICtlTask,
   ICtlTaskSignoff,
   ICtlTaskBlock,
@@ -715,6 +719,9 @@ export {
   CtlUnitProcessLibraryModel,
   CtlFlowsLibraryModel,
   CtlRootCauseLibraryModel,
+  PlantConfigGlanceModel,
+  GLANCE_ROLES,
+  GLANCE_MAX_ITEMS,
   CtlTaskModel,
   CtlIssueModel,
   CTL_STAGES,
